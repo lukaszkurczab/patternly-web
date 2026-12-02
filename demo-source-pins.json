@@ -1,0 +1,10 @@
+{
+  "app": {
+    "repository": "lukaszkurczab/gcp-ace-trainer",
+    "sha": "c3a114984162c9600872910803e79a7a155ec4a5"
+  },
+  "content": {
+    "repository": "lukaszkurczab/patternly-content",
+    "sha": "b994cd7c5c66dd2e28e060d1ece6cb7d56f07ad1"
+  }
+}
