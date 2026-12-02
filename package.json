@@ -10,6 +10,7 @@
     "dev": "node scripts/dev-local.mjs",
     "build": "node scripts/check-canonical-demo.mjs && vite build && node scripts/verify-demo-bundle.mjs",
     "prepare:demo": "node scripts/check-canonical-demo.mjs --write",
+    "bump:demo-pins": "node scripts/bump-demo-pins.mjs",
     "test:demo:browser": "node --test scripts/demo-question.browser.test.mjs",
     "preview": "vite preview --host localhost",
     "verify:local": "node scripts/build-local.mjs && node scripts/verify-local.mjs",

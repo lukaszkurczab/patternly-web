@@ -22,13 +22,28 @@ jobs:
           path: patternly-web
           persist-credentials: false
 
+      # The APP/CONTENT commits behind src/generated/demoQuestions.json are
+      # pinned in demo-source-pins.json (bump them only together with the
+      # snapshot: npm run bump:demo-pins). New APP commits never turn this red.
+      - name: Read pinned demo sources
+        id: pins
+        run: |
+          node --input-type=module -e '
+            import { readPins } from "./scripts/demo-source-pins.mjs";
+            import { appendFileSync } from "node:fs";
+            const pins = readPins();
+            appendFileSync(process.env.GITHUB_OUTPUT, [
+              `app_repository=${pins.app.repository}`, `app_sha=${pins.app.sha}`,
+              `content_repository=${pins.content.repository}`, `content_sha=${pins.content.sha}`, ""].join("\n"));
+          '
+
       # Current-source exporter uses sibling APP/CONTENT. APP history also binds
       # the selected screenshot question to the unchanged historical capture.
       - name: Checkout pinned app producer and runtime
         uses: actions/checkout@v4
         with:
-          repository: lukaszkurczab/gcp-ace-trainer
-          ref: 475b1e5b101d5b15684f0e47bc529470acad39d1
+          repository: ${{ steps.pins.outputs.app_repository }}
+          ref: ${{ steps.pins.outputs.app_sha }}
           path: patternly
           fetch-depth: 0
           persist-credentials: false
@@ -36,8 +51,8 @@ jobs:
       - name: Checkout pinned current content
         uses: actions/checkout@v4
         with:
-          repository: lukaszkurczab/patternly-content
-          ref: 718e4c1519f4d81438a6ed39e7bcfb84f3e385b1
+          repository: ${{ steps.pins.outputs.content_repository }}
+          ref: ${{ steps.pins.outputs.content_sha }}
           path: patternly-content
           fetch-depth: 0
           persist-credentials: false
