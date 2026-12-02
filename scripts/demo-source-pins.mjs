@@ -35,21 +35,19 @@ export function siblingState(key) {
   return { cwd, head: git(cwd, "rev-parse", "HEAD"), dirty: git(cwd, "status", "--porcelain", "--untracked-files=no") };
 }
 
-export function assertSiblingsAtPins(pins = readPins()) {
+// Returns human-readable mismatches between the sibling checkouts and the pin.
+export function pinMismatches(pins = readPins()) {
   const problems = [];
   for (const key of Object.keys(siblings)) {
     const { cwd, head, dirty } = siblingState(key);
     if (head !== pins[key].sha) problems.push(`${key} (${cwd}) is at ${head}, pinned ${pins[key].sha}`);
-    // Uncommitted edits are reported, not fatal: the exporter check itself still
-    // fails if they change the snapshot inputs.
-    if (dirty) console.warn(`Warning: ${key} (${cwd}) has uncommitted tracked changes on top of the pinned commit.`);
+    if (dirty) problems.push(`${key} (${cwd}) has uncommitted tracked changes on top of its commit`);
   }
-  if (problems.length) {
-    throw new Error([
-      "Demo sources do not match demo-source-pins.json:",
-      ...problems.map((p) => `  - ${p}`),
-      "Check out the pinned commits (git -C ../patternly checkout <sha>, same for ../patternly-content),",
-      "or deliberately bump the pin together with the snapshot: npm run bump:demo-pins.",
-    ].join("\n"));
-  }
+  return problems;
 }
+
+export const pinAdvice = [
+  "CI (verify) checks out exactly the commits in demo-source-pins.json.",
+  "Check out the pinned commits (git -C ../patternly checkout <sha>, same for ../patternly-content),",
+  "or deliberately bump the pin together with the snapshot in one PR: npm run bump:demo-pins.",
+].join("\n");

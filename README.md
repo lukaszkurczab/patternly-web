@@ -8,7 +8,7 @@ Zmiany w tym repozytorium może przygotować Brokk i trafiają one do głównej 
 
 ## Przypięte źródła demo
 
-Snapshot `src/generated/demoQuestions.json` powstaje z konkretnych commitów APP (`lukaszkurczab/gcp-ace-trainer`) i CONTENT (`lukaszkurczab/patternly-content`), zapisanych w `demo-source-pins.json`. CI („verify”) pobiera dokładnie te commity, więc nowe commity aplikacji ani treści nie czerwienią kontroli. Lokalnie `scripts/check-canonical-demo.mjs` (też w `npm run build`) najpierw sprawdza, że `../patternly` i `../patternly-content` stoją na przypiętych SHA bez zmian w śledzonych plikach, i jasno zgłasza rozbieżność.
+Snapshot `src/generated/demoQuestions.json` powstaje z konkretnych commitów APP (`lukaszkurczab/gcp-ace-trainer`) i CONTENT (`lukaszkurczab/patternly-content`), zapisanych w `demo-source-pins.json`. CI („verify”) pobiera dokładnie te commity, więc nowe commity aplikacji ani treści nie czerwienią kontroli. Lokalnie `scripts/check-canonical-demo.mjs` (też w `npm run build`) najpierw sprawdza, czy `../patternly` i `../patternly-content` stoją na przypiętych SHA bez zmian w śledzonych plikach, i jasno zgłasza każdą rozbieżność; o wyniku decyduje porównanie eksportera. Regeneracja (`--write`, `npm run prepare:demo`) poza pinem jest odrzucana.
 
 Podbicie pinu (decyzja właściciela z 02.12.2026, opcja A):
 
