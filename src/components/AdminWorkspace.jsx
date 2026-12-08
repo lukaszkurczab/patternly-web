@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { adminApiOrigin } from "../adminConfig";
+import reviewProgress from "../generated/reviewProgress.json";
 
 const number = (value) => Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString("pl-PL") : "—";
 const trackLabel = (track) => track.title || track.trackId.split("-").map((word) => ({ aws: "AWS", dsa: "DSA", ai: "AI", az: "AZ" }[word] || word[0].toUpperCase() + word.slice(1))).join(" ");
-const names = { overview: "Przegląd", questions: "Baza pytań", usage: "Użycie aplikacji", reports: "Zgłoszenia" };
+const names = { overview: "Przegląd", questions: "Baza pytań", progress: "Postęp przeglądu", usage: "Użycie aplikacji", reports: "Zgłoszenia" };
 const contentError = (reason) => reason === "configured_release_invalid"
   ? "Publikacja pytań nie przeszła kontroli integralności. Sprawdź plik publikacji na serwerze."
   : reason === "configured_release_unavailable"
@@ -12,6 +13,7 @@ const contentError = (reason) => reason === "configured_release_invalid"
 const paths = {
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   questions: "M4 5h16v16H4z M8 2v6 M16 2v6 M8 12h8 M8 16h5",
+  progress: "M4 12l5 5L20 6 M4 20h16",
   usage: "M4 20V10 M10 20V4 M16 20v-7 M22 20H2",
   reports: "M4 3h16v13H9l-5 5z M8 7h8 M8 11h5",
 };
@@ -305,12 +307,27 @@ function Questions({ user, initialTrack }) {
       </div><div className="admin-pagination"><button className="button button-secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>Poprzednia</button><span>Strona {page} z {Math.max(1, Math.ceil(state.data.total / state.data.pageSize))}</span><button className="button button-secondary" disabled={page * state.data.pageSize >= state.data.total} onClick={() => setPage(page + 1)}>Następna</button></div></>}
   </section>;
 }
+// Question review progress from the Claude API review (patternly scripts/llm-review `progress --web`).
+// Layout agreed with the owner: a section row per bank, node rows below it, an empty row between banks.
+function ReviewProgress({ data = reviewProgress }) {
+  const banks = Array.isArray(data?.banks) ? data.banks : [];
+  return <section aria-label={names.progress}>
+    <div className="admin-view-heading"><div><h2>{names.progress}</h2><p>Wady i pytania wątpliwe z przeglądu przez Claude API. Stan na {data?.updated ?? "—"}, treść <code>{data?.commit ?? "—"}</code>.</p></div></div>
+    {banks.length ? <div className="admin-table-scroll" role="region" aria-label="Tabela postępu przeglądu" tabIndex={0}><table className="admin-table admin-progress-table"><thead><tr><th scope="col">Dział / moduł</th><th scope="col">Ilość wad</th><th scope="col">Ilość wątpliwych</th><th scope="col">Niesprawdzonych</th><th scope="col">Łączna ilość pytań</th></tr></thead>
+      {banks.map((bank, index) => <tbody key={bank.id}>
+        {index > 0 && <tr className="admin-progress-gap" aria-hidden="true"><td colSpan={5} /></tr>}
+        <tr className="admin-progress-section"><th scope="rowgroup" colSpan={5}>{bank.name}</th></tr>
+        {bank.nodes.map((node) => <tr key={node.id}><th scope="row">{node.name}</th><td>{number(node.defects)}</td><td>{number(node.doubtful)}</td><td>{number(node.unchecked)}</td><td>{number(node.total)}</td></tr>)}
+      </tbody>)}
+    </table></div> : <div className="admin-empty"><h3>Brak danych</h3><p>Przegląd pytań nie został jeszcze uruchomiony.</p></div>}
+  </section>;
+}
 export function AdminWorkspace({ user, reports, reportsReady, children }) {
   const [view, setView] = useState("overview");
   const [track, setTrack] = useState("");
   return <div className="admin-workspace"><nav className="admin-navigation" aria-label="Obszary administracji">
     {Object.entries(names).map(([key, label]) => <button key={key} aria-current={view === key ? "page" : undefined} onClick={() => { setView(key); if (key !== "questions") setTrack(""); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d={paths[key]} /></svg>{label}{key === "reports" && reportsReady && <span className="admin-nav-count">{reports.length}</span>}</button>)}
   </nav><div className="admin-content">
-    {view === "reports" ? children : view === "questions" ? <Questions user={user} initialTrack={track} /> : <Overview user={user} usageOnly={view === "usage"} openQuestions={(id) => { setTrack(id); setView("questions"); }} />}
+    {view === "reports" ? children : view === "progress" ? <ReviewProgress /> : view === "questions" ? <Questions user={user} initialTrack={track} /> : <Overview user={user} usageOnly={view === "usage"} openQuestions={(id) => { setTrack(id); setView("questions"); }} />}
   </div></div>;
 }
