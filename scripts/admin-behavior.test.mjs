@@ -1696,3 +1696,18 @@ test("CH-05 regression: uncertain incident creation stays domain-latched across 
 });
 
 export { screen, legalEntry, privacyEntry, incidentEntry, incidentDetails, expect };
+
+test("administrator can read question review progress by section and module", async (t) => {
+  const { page, login } = await screen(t);
+  await login();
+  await page.getByRole("button", { name: "Postęp przeglądu", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Postęp przeglądu", exact: true })).toBeVisible();
+  const table = page.getByRole("region", { name: "Tabela postępu przeglądu" });
+  for (const header of ["Ilość wad", "Ilość wątpliwych", "Niesprawdzonych", "Łączna ilość pytań"]) {
+    await expect(table.getByRole("columnheader", { name: header, exact: true })).toBeVisible();
+  }
+  assert.ok(await table.locator(".admin-progress-section").count() > 0);
+  if (process.env.ADMIN_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.ADMIN_SCREENSHOT_DIR, "admin-progress.png"), fullPage: false });
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+});

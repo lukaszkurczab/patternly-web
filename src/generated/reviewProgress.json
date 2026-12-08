@@ -1,0 +1,996 @@
+{
+ "updated": "2026-12-08",
+ "commit": "ede2fcf4",
+ "banks": [
+  {
+   "id": "aws-certified-solutions-architect-associate",
+   "name": "Aws certified solutions architect associate",
+   "nodes": [
+    {
+     "id": "api_messaging_event_and_workflow_decoupling",
+     "name": "Api messaging event and workflow decoupling",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 126,
+     "total": 126
+    },
+    {
+     "id": "application_edge_threat_and_credential_security",
+     "name": "Application edge threat and credential security",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 126,
+     "total": 126
+    },
+    {
+     "id": "availability_fault_isolation_failover_and_quota_design",
+     "name": "Availability fault isolation failover and quota design",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 126,
+     "total": 126
+    },
+    {
+     "id": "aws_secure_architecture_foundations",
+     "name": "Aws secure architecture foundations",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 40,
+     "total": 40
+    },
+    {
+     "id": "compute_cost_optimization_purchasing_rightsizing_and_availability",
+     "name": "Compute cost optimization purchasing rightsizing and availability",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 140,
+     "total": 140
+    },
+    {
+     "id": "compute_performance_elasticity_and_workload_placement",
+     "name": "Compute performance elasticity and workload placement",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 132,
+     "total": 132
+    },
+    {
+     "id": "data_governance_classification_backup_and_compliance",
+     "name": "Data governance classification backup and compliance",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 126,
+     "total": 126
+    },
+    {
+     "id": "data_ingestion_streaming_lakes_transformation_and_analytics",
+     "name": "Data ingestion streaming lakes transformation and analytics",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 126,
+     "total": 126
+    },
+    {
+     "id": "database_cost_optimization_engine_capacity_retention_and_migration",
+     "name": "Database cost optimization engine capacity retention and migration",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 132,
+     "total": 132
+    },
+    {
+     "id": "database_performance_access_patterns_caching_and_replication",
+     "name": "Database performance access patterns caching and replication",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 133,
+     "total": 133
+    },
+    {
+     "id": "disaster_recovery_data_durability_automation_and_operability",
+     "name": "Disaster recovery data durability automation and operability",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 126,
+     "total": 126
+    },
+    {
+     "id": "encryption_keys_certificates_and_secrets",
+     "name": "Encryption keys certificates and secrets",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 121,
+     "total": 121
+    },
+    {
+     "id": "identity_federation_and_root_access",
+     "name": "Identity federation and root access",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 123,
+     "total": 123
+    },
+    {
+     "id": "microservices_containers_serverless_and_purpose_built_services",
+     "name": "Microservices containers serverless and purpose built services",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 126,
+     "total": 126
+    },
+    {
+     "id": "multi_account_governance_and_resource_authorization",
+     "name": "Multi account governance and resource authorization",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 122,
+     "total": 122
+    },
+    {
+     "id": "multi_tier_scaling_load_balancing_and_cache_patterns",
+     "name": "Multi tier scaling load balancing and cache patterns",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 126,
+     "total": 126
+    },
+    {
+     "id": "network_cost_optimization_nat_connectivity_routing_and_delivery",
+     "name": "Network cost optimization nat connectivity routing and delivery",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 133,
+     "total": 133
+    },
+    {
+     "id": "network_performance_topology_hybrid_connectivity_and_edge",
+     "name": "Network performance topology hybrid connectivity and edge",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 132,
+     "total": 132
+    },
+    {
+     "id": "storage_cost_optimization_lifecycle_migration_and_backup",
+     "name": "Storage cost optimization lifecycle migration and backup",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 140,
+     "total": 140
+    },
+    {
+     "id": "storage_performance_scalability_and_hybrid_access",
+     "name": "Storage performance scalability and hybrid access",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 124,
+     "total": 124
+    },
+    {
+     "id": "vpc_security_segmentation_and_private_service_access",
+     "name": "Vpc security segmentation and private service access",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 124,
+     "total": 124
+    }
+   ]
+  },
+  {
+   "id": "backend-system-design-interview",
+   "name": "Backend system design interview",
+   "nodes": [
+    {
+     "id": "api_contracts_service_boundaries_and_request_flows",
+     "name": "Api contracts service boundaries and request flows",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 150,
+     "total": 150
+    },
+    {
+     "id": "caching_read_scaling_search_and_content_delivery",
+     "name": "Caching read scaling search and content delivery",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 140,
+     "total": 140
+    },
+    {
+     "id": "data_models_storage_selection_indexing_and_transactions",
+     "name": "Data models storage selection indexing and transactions",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 181,
+     "total": 181
+    },
+    {
+     "id": "messaging_streaming_jobs_workflows_and_backpressure",
+     "name": "Messaging streaming jobs workflows and backpressure",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 164,
+     "total": 164
+    },
+    {
+     "id": "observability_operability_deployments_and_evolution",
+     "name": "Observability operability deployments and evolution",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 141,
+     "total": 141
+    },
+    {
+     "id": "partitioning_replication_consistency_and_coordination",
+     "name": "Partitioning replication consistency and coordination",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 193,
+     "total": 193
+    },
+    {
+     "id": "performance_capacity_cost_and_architecture_tradeoffs",
+     "name": "Performance capacity cost and architecture tradeoffs",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 145,
+     "total": 145
+    },
+    {
+     "id": "reliability_fault_isolation_resilience_and_disaster_recovery",
+     "name": "Reliability fault isolation resilience and disaster recovery",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 155,
+     "total": 155
+    },
+    {
+     "id": "requirements_capacity_and_architecture_decomposition",
+     "name": "Requirements capacity and architecture decomposition",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 145,
+     "total": 145
+    },
+    {
+     "id": "security_identity_tenancy_privacy_and_abuse_controls",
+     "name": "Security identity tenancy privacy and abuse controls",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 155,
+     "total": 155
+    }
+   ]
+  },
+  {
+   "id": "claude-certified-architect-professional-certification",
+   "name": "Claude certified architect professional certification",
+   "nodes": [
+    {
+     "id": "enterprise_tools_retrieval_and_integration",
+     "name": "Enterprise tools retrieval and integration",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 176,
+     "total": 176
+    },
+    {
+     "id": "evaluation_diagnosis_and_optimization",
+     "name": "Evaluation diagnosis and optimization",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 137,
+     "total": 137
+    },
+    {
+     "id": "governance_safety_and_risk_controls",
+     "name": "Governance safety and risk controls",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 151,
+     "total": 151
+    },
+    {
+     "id": "model_prompt_and_context_decisions",
+     "name": "Model prompt and context decisions",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 116,
+     "total": 116
+    },
+    {
+     "id": "solution_design_and_architecture",
+     "name": "Solution design and architecture",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 172,
+     "total": 172
+    },
+    {
+     "id": "stakeholder_decisions_and_delivery_lifecycle",
+     "name": "Stakeholder decisions and delivery lifecycle",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 128,
+     "total": 128
+    },
+    {
+     "id": "team_workflows_and_operational_enablement",
+     "name": "Team workflows and operational enablement",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 102,
+     "total": 102
+    }
+   ]
+  },
+  {
+   "id": "coding-interview-dsa-problem-solving",
+   "name": "Coding interview dsa problem solving",
+   "nodes": [
+    {
+     "id": "arrays_and_strings",
+     "name": "Arrays and strings",
+     "defects": 0,
+     "doubtful": 1,
+     "unchecked": 119,
+     "total": 130
+    },
+    {
+     "id": "backtracking",
+     "name": "Backtracking",
+     "defects": 1,
+     "doubtful": 0,
+     "unchecked": 142,
+     "total": 156
+    },
+    {
+     "id": "binary_search",
+     "name": "Binary search",
+     "defects": 1,
+     "doubtful": 0,
+     "unchecked": 122,
+     "total": 134
+    },
+    {
+     "id": "bit_manipulation",
+     "name": "Bit manipulation",
+     "defects": 0,
+     "doubtful": 2,
+     "unchecked": 141,
+     "total": 154
+    },
+    {
+     "id": "complexity_and_constraints",
+     "name": "Complexity and constraints",
+     "defects": 0,
+     "doubtful": 1,
+     "unchecked": 144,
+     "total": 158
+    },
+    {
+     "id": "contrast_binary_search_vs_linear_scan",
+     "name": "Contrast binary search vs linear scan",
+     "defects": 0,
+     "doubtful": 1,
+     "unchecked": 141,
+     "total": 154
+    },
+    {
+     "id": "contrast_hash_map_vs_sorting",
+     "name": "Contrast hash map vs sorting",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 146,
+     "total": 160
+    },
+    {
+     "id": "contrast_sliding_window_vs_prefix_sums",
+     "name": "Contrast sliding window vs prefix sums",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 146,
+     "total": 160
+    },
+    {
+     "id": "contrast_stack_vs_monotonic_stack_intro",
+     "name": "Contrast stack vs monotonic stack intro",
+     "defects": 4,
+     "doubtful": 0,
+     "unchecked": 130,
+     "total": 142
+    },
+    {
+     "id": "contrast_two_pointers_vs_sliding_window",
+     "name": "Contrast two pointers vs sliding window",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "dynamic_programming_intro",
+     "name": "Dynamic programming intro",
+     "defects": 1,
+     "doubtful": 1,
+     "unchecked": 153,
+     "total": 168
+    },
+    {
+     "id": "graph_traversal",
+     "name": "Graph traversal",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 158,
+     "total": 173
+    },
+    {
+     "id": "greedy_intro",
+     "name": "Greedy intro",
+     "defects": 0,
+     "doubtful": 1,
+     "unchecked": 131,
+     "total": 144
+    },
+    {
+     "id": "hash_map_and_set",
+     "name": "Hash map and set",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 104,
+     "total": 114
+    },
+    {
+     "id": "heap_priority_queue",
+     "name": "Heap priority queue",
+     "defects": 1,
+     "doubtful": 2,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "intervals",
+     "name": "Intervals",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "linked_list",
+     "name": "Linked list",
+     "defects": 2,
+     "doubtful": 0,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "math_and_geometry",
+     "name": "Math and geometry",
+     "defects": 1,
+     "doubtful": 1,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "prefix_sums",
+     "name": "Prefix sums",
+     "defects": 2,
+     "doubtful": 0,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "recursion_basics",
+     "name": "Recursion basics",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 89,
+     "total": 98
+    },
+    {
+     "id": "sliding_window",
+     "name": "Sliding window",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "sorting_based",
+     "name": "Sorting based",
+     "defects": 0,
+     "doubtful": 1,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "stack",
+     "name": "Stack",
+     "defects": 2,
+     "doubtful": 0,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "strategy_selection_core",
+     "name": "Strategy selection core",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 102,
+     "total": 112
+    },
+    {
+     "id": "tree_traversal",
+     "name": "Tree traversal",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 115,
+     "total": 126
+    },
+    {
+     "id": "two_pointers",
+     "name": "Two pointers",
+     "defects": 1,
+     "doubtful": 0,
+     "unchecked": 103,
+     "total": 113
+    }
+   ]
+  },
+  {
+   "id": "frontend-system-design-interview",
+   "name": "Frontend system design interview",
+   "nodes": [
+    {
+     "id": "accessibility_internationalization_responsive_and_input_design",
+     "name": "Accessibility internationalization responsive and input design",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 162,
+     "total": 162
+    },
+    {
+     "id": "api_integration_data_fetching_client_caching_and_consistency",
+     "name": "Api integration data fetching client caching and consistency",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 177,
+     "total": 177
+    },
+    {
+     "id": "browser_runtime_rendering_pipeline_and_execution_models",
+     "name": "Browser runtime rendering pipeline and execution models",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 188,
+     "total": 188
+    },
+    {
+     "id": "component_architecture_design_systems_and_state_ownership",
+     "name": "Component architecture design systems and state ownership",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 208,
+     "total": 208
+    },
+    {
+     "id": "offline_realtime_collaboration_and_media_rich_interactions",
+     "name": "Offline realtime collaboration and media rich interactions",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 180,
+     "total": 180
+    },
+    {
+     "id": "performance_responsiveness_resource_loading_and_web_vitals",
+     "name": "Performance responsiveness resource loading and web vitals",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 207,
+     "total": 207
+    },
+    {
+     "id": "rendering_routing_hydration_and_application_delivery",
+     "name": "Rendering routing hydration and application delivery",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 156,
+     "total": 156
+    },
+    {
+     "id": "requirements_user_journeys_constraints_and_frontend_decomposition",
+     "name": "Requirements user journeys constraints and frontend decomposition",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 150,
+     "total": 150
+    },
+    {
+     "id": "security_privacy_authentication_and_untrusted_content",
+     "name": "Security privacy authentication and untrusted content",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 159,
+     "total": 159
+    },
+    {
+     "id": "testing_observability_compatibility_deployment_and_evolution",
+     "name": "Testing observability compatibility deployment and evolution",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 179,
+     "total": 179
+    }
+   ]
+  },
+  {
+   "id": "google-cloud-associate-cloud-engineer",
+   "name": "Google cloud associate cloud engineer",
+   "nodes": [
+    {
+     "id": "agent_runtime_notebooks_and_developer_environments",
+     "name": "Agent runtime notebooks and developer environments",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 130,
+     "total": 130
+    },
+    {
+     "id": "analytics_streaming_messaging_and_cache_services",
+     "name": "Analytics streaming messaging and cache services",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 140,
+     "total": 140
+    },
+    {
+     "id": "billing_accounts_budgets_exports_costs_and_visibility",
+     "name": "Billing accounts budgets exports costs and visibility",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 130,
+     "total": 130
+    },
+    {
+     "id": "cloud_identity_workforce_federation_and_human_access",
+     "name": "Cloud identity workforce federation and human access",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 130,
+     "total": 130
+    },
+    {
+     "id": "cloud_run_functions_events_and_release_operations",
+     "name": "Cloud run functions events and release operations",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 145,
+     "total": 145
+    },
+    {
+     "id": "compute_engine_lifecycle_instances_storage_scaling_and_access",
+     "name": "Compute engine lifecycle instances storage scaling and access",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 155,
+     "total": 155
+    },
+    {
+     "id": "compute_platform_selection_and_accelerator_fit",
+     "name": "Compute platform selection and accelerator fit",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 135,
+     "total": 135
+    },
+    {
+     "id": "database_selection_queries_backup_and_fleet_operations",
+     "name": "Database selection queries backup and fleet operations",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 160,
+     "total": 160
+    },
+    {
+     "id": "diagnostics_service_health_and_resource_optimization",
+     "name": "Diagnostics service health and resource optimization",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 130,
+     "total": 130
+    },
+    {
+     "id": "gke_clusters_workloads_autoscaling_and_operations",
+     "name": "Gke clusters workloads autoscaling and operations",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 165,
+     "total": 165
+    },
+    {
+     "id": "iam_policies_roles_inheritance_and_custom_roles",
+     "name": "Iam policies roles inheritance and custom roles",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 190,
+     "total": 190
+    },
+    {
+     "id": "infrastructure_as_code_and_ai_assisted_delivery",
+     "name": "Infrastructure as code and ai assisted delivery",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 130,
+     "total": 130
+    },
+    {
+     "id": "logging_audit_exports_analytics_and_routing",
+     "name": "Logging audit exports analytics and routing",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 150,
+     "total": 150
+    },
+    {
+     "id": "network_security_load_balancing_and_service_tiers",
+     "name": "Network security load balancing and service tiers",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 140,
+     "total": 140
+    },
+    {
+     "id": "observability_setup_metrics_alerts_agents_and_prometheus",
+     "name": "Observability setup metrics alerts agents and prometheus",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 135,
+     "total": 135
+    },
+    {
+     "id": "organization_projects_policies_services_quotas_and_assets",
+     "name": "Organization projects policies services quotas and assets",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 136,
+     "total": 136
+    },
+    {
+     "id": "service_accounts_permissions_impersonation_and_short_lived_credentials",
+     "name": "Service accounts permissions impersonation and short lived credentials",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 200,
+     "total": 200
+    },
+    {
+     "id": "storage_products_classes_transfer_lifecycle_and_encryption",
+     "name": "Storage products classes transfer lifecycle and encryption",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 140,
+     "total": 140
+    },
+    {
+     "id": "vpc_topology_shared_networking_and_hybrid_connectivity",
+     "name": "Vpc topology shared networking and hybrid connectivity",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 150,
+     "total": 150
+    },
+    {
+     "id": "workload_identity_federation_and_gke_workload_identity",
+     "name": "Workload identity federation and gke workload identity",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 190,
+     "total": 190
+    }
+   ]
+  },
+  {
+   "id": "microsoft-azure-administrator-associate-az-104",
+   "name": "Microsoft azure administrator associate az 104",
+   "nodes": [
+    {
+     "id": "azure_app_service_and_container_compute",
+     "name": "Azure app service and container compute",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 136,
+     "total": 136
+    },
+    {
+     "id": "azure_monitor_backup_and_site_recovery_operations",
+     "name": "Azure monitor backup and site recovery operations",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 172,
+     "total": 172
+    },
+    {
+     "id": "azure_network_security_private_access_and_load_balancing",
+     "name": "Azure network security private access and load balancing",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 128,
+     "total": 128
+    },
+    {
+     "id": "azure_resource_deployment_virtual_machines_and_resilience",
+     "name": "Azure resource deployment virtual machines and resilience",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 168,
+     "total": 168
+    },
+    {
+     "id": "azure_resource_governance_rbac_policy_and_cost_control",
+     "name": "Azure resource governance rbac policy and cost control",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 168,
+     "total": 168
+    },
+    {
+     "id": "azure_storage_access_blob_files_and_data_protection",
+     "name": "Azure storage access blob files and data protection",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 128,
+     "total": 128
+    },
+    {
+     "id": "azure_storage_account_architecture_redundancy_and_data_movement",
+     "name": "Azure storage account architecture redundancy and data movement",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 128,
+     "total": 128
+    },
+    {
+     "id": "azure_virtual_networking_addressing_peering_routing_and_dns",
+     "name": "Azure virtual networking addressing peering routing and dns",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 128,
+     "total": 128
+    },
+    {
+     "id": "entra_identity_lifecycle_and_authentication",
+     "name": "Entra identity lifecycle and authentication",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 132,
+     "total": 132
+    }
+   ]
+  },
+  {
+   "id": "microsoft-azure-ai-fundamentals-ai-901",
+   "name": "Microsoft azure ai fundamentals ai 901",
+   "nodes": [
+    {
+     "id": "ai_workload_recognition_and_capability_boundaries",
+     "name": "Ai workload recognition and capability boundaries",
+     "defects": 10,
+     "doubtful": 1,
+     "unchecked": 78,
+     "total": 130
+    },
+    {
+     "id": "foundry_generative_ai_apps_agents_and_client_interaction",
+     "name": "Foundry generative ai apps agents and client interaction",
+     "defects": 8,
+     "doubtful": 3,
+     "unchecked": 115,
+     "total": 192
+    },
+    {
+     "id": "responsible_ai_model_foundations_and_deployment_choices",
+     "name": "Responsible ai model foundations and deployment choices",
+     "defects": 11,
+     "doubtful": 2,
+     "unchecked": 87,
+     "total": 144
+    },
+    {
+     "id": "text_speech_and_conversational_ai_solutions",
+     "name": "Text speech and conversational ai solutions",
+     "defects": 5,
+     "doubtful": 3,
+     "unchecked": 79,
+     "total": 132
+    },
+    {
+     "id": "vision_image_generation_and_content_understanding_solutions",
+     "name": "Vision image generation and content understanding solutions",
+     "defects": 6,
+     "doubtful": 2,
+     "unchecked": 93,
+     "total": 154
+    }
+   ]
+  },
+  {
+   "id": "object-oriented-design-interview",
+   "name": "Object oriented design interview",
+   "nodes": [
+    {
+     "id": "behavior_state_commands_events_and_workflows",
+     "name": "Behavior state commands events and workflows",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 180,
+     "total": 180
+    },
+    {
+     "id": "concurrency_thread_safety_resources_and_failure_handling",
+     "name": "Concurrency thread safety resources and failure handling",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 162,
+     "total": 162
+    },
+    {
+     "id": "interfaces_polymorphism_substitution_and_extensibility",
+     "name": "Interfaces polymorphism substitution and extensibility",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 162,
+     "total": 162
+    },
+    {
+     "id": "object_creation_configuration_and_structural_patterns",
+     "name": "Object creation configuration and structural patterns",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 153,
+     "total": 153
+    },
+    {
+     "id": "objects_responsibilities_encapsulation_and_invariants",
+     "name": "Objects responsibilities encapsulation and invariants",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 152,
+     "total": 152
+    },
+    {
+     "id": "persistence_repositories_serialization_and_domain_boundaries",
+     "name": "Persistence repositories serialization and domain boundaries",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 144,
+     "total": 144
+    },
+    {
+     "id": "relationships_composition_ownership_lifecycle_and_dependencies",
+     "name": "Relationships composition ownership lifecycle and dependencies",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 162,
+     "total": 162
+    },
+    {
+     "id": "requirements_use_cases_domain_vocabulary_and_model_boundaries",
+     "name": "Requirements use cases domain vocabulary and model boundaries",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 136,
+     "total": 136
+    },
+    {
+     "id": "testability_refactoring_api_evolution_and_maintainability",
+     "name": "Testability refactoring api evolution and maintainability",
+     "defects": 0,
+     "doubtful": 0,
+     "unchecked": 162,
+     "total": 162
+    }
+   ]
+  }
+ ]
+}
