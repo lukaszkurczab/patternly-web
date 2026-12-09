@@ -1961,6 +1961,10 @@
   },
   {
    "date": "2026-12-09",
+   "text": "Porządki: repozytoria na main/master i zsynchronizowane, lokalna gałąź feat/admin-program-plan usunięta (scalona), stos panelu admina zatrzymany. Przygotowano prompt autonomicznego wątku UI-REWORK-AUTO (WĄTEK 1|2). Wolne na dysku ok. 4,5 GB (DerivedData 4,3 GB do usunięcia w razie potrzeby)."
+  },
+  {
+   "date": "2026-12-09",
    "text": "D9 zatwierdzone i wykonane: lokalny build Xcode z main 897079aa. TRACK-LOAD-01 nie odtworzono na świeżym buildzie (FESD, AWS SAA, AZ-104, GCP ACE ładują Today, z backendem i bez). Dane gościa na symulatorze wyczyszczone (zgoda właściciela)."
   },
   {
