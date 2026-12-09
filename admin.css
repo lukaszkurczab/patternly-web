@@ -199,3 +199,37 @@
   .admin-incident-status-grid { grid-template-columns: 1fr; }
   .admin-table td, .admin-table th { padding: 12px 16px; }
 }
+
+/* Plan prac (ProgramPlan): widok planu roboczego i programu UI */
+.plan-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.plan-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; padding: 18px 22px; }
+.plan-card { display: flex; flex-direction: column; gap: 8px; text-align: left; background: var(--canvas); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; color: var(--text); font: inherit; cursor: pointer; }
+.plan-card:hover { border-color: var(--border-strong); }
+.plan-card[aria-pressed="true"] { border-color: var(--mint-strong); background: #133331; }
+.plan-card strong { font-size: 14px; }
+.plan-card small { color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+.plan-card-count { color: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.plan-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--border); gap: 1px; }
+.plan-seg-zamkniete { background: #34d399; } .plan-seg-w_toku { background: #60a5fa; } .plan-seg-gotowe { background: var(--mint); }
+.plan-seg-zaplanowane { background: #94a3b8; } .plan-seg-czeka_decyzja { background: #c4b5fd; } .plan-seg-zablokowane { background: #fca5a5; } .plan-seg-odroczone { background: #64748b; }
+.plan-filters { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 22px; align-items: center; border-bottom: 1px solid var(--border); }
+.plan-check { display: flex; gap: 6px; align-items: center; color: var(--text-secondary); font-size: 14px; }
+.plan-table td, .plan-table th { vertical-align: top; }
+.plan-id { white-space: nowrap; font-weight: 600 !important; color: var(--text) !important; }
+.plan-row-done td, .plan-row-done th[scope="row"] { opacity: .6; }
+.plan-group-count { color: var(--text-muted); font-weight: 400; margin-left: 8px; }
+.plan-pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.plan-pill-zamkniete { background: #123a2d; color: #86efac; } .plan-pill-w_toku { background: #14304f; color: #93c5fd; } .plan-pill-gotowe { background: #133331; color: var(--mint); }
+.plan-pill-zaplanowane { background: #243044; color: #cbd5e1; } .plan-pill-czeka_decyzja { background: #2b2350; color: #c4b5fd; } .plan-pill-zablokowane { background: #4a1f25; color: #fca5a5; } .plan-pill-odroczone { background: #1f2937; color: #9ca3af; }
+.plan-prio, .plan-flag { display: inline-block; margin-left: 8px; border: 1px solid var(--border-strong); border-radius: 6px; padding: 0 6px; font-size: 11px; color: var(--text-secondary); }
+.plan-prio-P1 { border-color: #fca5a5; color: #fca5a5; } .plan-prio-P2 { border-color: var(--warning); color: var(--warning); }
+.plan-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.plan-list { list-style: none; margin: 0; padding: 6px 22px 12px; }
+.plan-list li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.5; }
+.plan-list li:last-child { border-bottom: 0; }
+.plan-list small { display: block; color: var(--text-muted); font-size: 12px; margin-top: 4px; }
+@media (max-width: 1100px) { .plan-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plan-columns { grid-template-columns: 1fr; } }
+.plan-filters input[type="search"] { min-width: 280px; }
+.plan-check { flex-direction: row; white-space: nowrap; }
+.plan-check input[type="checkbox"] { width: 16px; min-width: 0; height: 16px; padding: 0; margin: 0; accent-color: var(--mint-strong); }
+.plan-table th[scope="row"] { background: none; }

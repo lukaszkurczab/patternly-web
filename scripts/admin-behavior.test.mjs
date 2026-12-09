@@ -1711,3 +1711,27 @@ test("administrator can read question review progress by section and module", as
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 });
+
+test("administrator can read the work plan by stage and family and filter it", async (t) => {
+  const { page, login } = await screen(t);
+  await login();
+  await page.getByRole("button", { name: "Plan prac", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Plan prac", exact: true })).toBeVisible();
+  const table = page.getByRole("region", { name: "Tabela pozycji planu" });
+  for (const header of ["ID", "Pozycja", "Status"]) {
+    await expect(table.getByRole("columnheader", { name: header, exact: true })).toBeVisible();
+  }
+  const all = await table.locator("tbody tr:not(.admin-progress-section)").count();
+  assert.ok(all > 50);
+  await page.getByRole("button", { name: /Program UI \(po przeglądzie/ }).click();
+  const filtered = await table.locator("tbody tr:not(.admin-progress-section)").count();
+  assert.ok(filtered > 0 && filtered < all);
+  await page.getByRole("button", { name: "Wyczyść filtry", exact: true }).click();
+  await page.getByLabel("Grupowanie").selectOption("family");
+  assert.ok(await table.locator(".admin-progress-section").count() > 3);
+  await page.getByLabel("Status", { exact: true }).selectOption("czeka_decyzja");
+  assert.ok(await table.locator("tbody tr:not(.admin-progress-section)").count() > 0);
+  if (process.env.ADMIN_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.ADMIN_SCREENSHOT_DIR, "admin-plan.png"), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+});

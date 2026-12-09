@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { adminApiOrigin } from "../adminConfig";
 import reviewProgress from "../generated/reviewProgress.json";
+import { ProgramPlan } from "./ProgramPlan";
 
 const number = (value) => Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString("pl-PL") : "—";
 const trackLabel = (track) => track.title || track.trackId.split("-").map((word) => ({ aws: "AWS", dsa: "DSA", ai: "AI", az: "AZ" }[word] || word[0].toUpperCase() + word.slice(1))).join(" ");
-const names = { overview: "Przegląd", questions: "Baza pytań", progress: "Postęp przeglądu", usage: "Użycie aplikacji", reports: "Zgłoszenia" };
+const names = { overview: "Przegląd", questions: "Baza pytań", progress: "Postęp przeglądu", plan: "Plan prac", usage: "Użycie aplikacji", reports: "Zgłoszenia" };
 const contentError = (reason) => reason === "configured_release_invalid"
   ? "Publikacja pytań nie przeszła kontroli integralności. Sprawdź plik publikacji na serwerze."
   : reason === "configured_release_unavailable"
@@ -14,6 +15,7 @@ const paths = {
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   questions: "M4 5h16v16H4z M8 2v6 M16 2v6 M8 12h8 M8 16h5",
   progress: "M4 12l5 5L20 6 M4 20h16",
+  plan: "M4 6h16 M4 12h10 M4 18h6 M18 14l2 2 4-4",
   usage: "M4 20V10 M10 20V4 M16 20v-7 M22 20H2",
   reports: "M4 3h16v13H9l-5 5z M8 7h8 M8 11h5",
 };
@@ -328,6 +330,6 @@ export function AdminWorkspace({ user, reports, reportsReady, children }) {
   return <div className="admin-workspace"><nav className="admin-navigation" aria-label="Obszary administracji">
     {Object.entries(names).map(([key, label]) => <button key={key} aria-current={view === key ? "page" : undefined} onClick={() => { setView(key); if (key !== "questions") setTrack(""); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d={paths[key]} /></svg>{label}{key === "reports" && reportsReady && <span className="admin-nav-count">{reports.length}</span>}</button>)}
   </nav><div className="admin-content">
-    {view === "reports" ? children : view === "progress" ? <ReviewProgress /> : view === "questions" ? <Questions user={user} initialTrack={track} /> : <Overview user={user} usageOnly={view === "usage"} openQuestions={(id) => { setTrack(id); setView("questions"); }} />}
+    {view === "reports" ? children : view === "progress" ? <ReviewProgress /> : view === "plan" ? <ProgramPlan /> : view === "questions" ? <Questions user={user} initialTrack={track} /> : <Overview user={user} usageOnly={view === "usage"} openQuestions={(id) => { setTrack(id); setView("questions"); }} />}
   </div></div>;
 }
