@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
-import programPlan from "../generated/programPlan.json";
+import { useAdminRead } from "./useAdminRead";
 
-// Plan prac: pozycje planu roboczego (sejf) połączone z programem UI. Dane są generowane
-// z sejfu skryptem `export.py` (Ogólne/Stan prac) i wchodzą do paczki, więc zawierają tylko
-// tytuły, statusy i krótkie notatki — bez danych wrażliwych.
+// Plan prac: pozycje planu roboczego (sejf) połączone z programem UI. Dane czyta uwierzytelniony
+// endpoint administratora GET /v1/admin/program-plan; nic z planu nie wchodzi do paczki JS.
 export const planStatuses = {
   zamkniete: "zamknięte",
   w_toku: "w toku",
@@ -15,6 +14,23 @@ export const planStatuses = {
 };
 const statusOrder = ["zamkniete", "w_toku", "gotowe", "zaplanowane", "czeka_decyzja", "zablokowane", "odroczone"];
 const dimensions = { stage: "Etapów", family: "Rodzin" };
+
+const text = (value) => typeof value === "string";
+const list = (value, check) => Array.isArray(value) && value.every(check);
+const record = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+const idList = (value) => list(value, text);
+// Zgodne z kształtem dokumentu serwera (patternly-backend/src/modules/admin/programPlan.ts).
+export const validProgramPlan = (data) => record(data) && text(data.updated) && text(data.source) && text(data.note)
+  && list(data.stages, (s) => record(s) && text(s.id) && text(s.name) && Number.isFinite(s.order) && text(s.desc))
+  && list(data.families, (f) => record(f) && text(f.id) && text(f.name) && text(f.desc))
+  && list(data.items, (i) => record(i) && text(i.id) && text(i.title) && text(i.family) && text(i.stage) && Object.hasOwn(planStatuses, i.status)
+    && text(i.blocker) && idList(i.depends_on) && text(i.note) && text(i.ref)
+    && (i.priority === undefined || text(i.priority)) && (i.size === undefined || text(i.size)) && (i.points === undefined || Number.isFinite(i.points))
+    && (i.group === undefined || text(i.group)) && (i.wave === undefined || i.wave === null || Number.isFinite(i.wave)) && (i.flags === undefined || idList(i.flags)))
+  && list(data.decisions, (d) => record(d) && text(d.id) && text(d.question) && text(d.blocks) && text(d.status) && text(d.rec) && text(d.source))
+  && list(data.blockers, (b) => record(b) && text(b.id) && text(b.text) && text(b.blocks) && text(b.who) && text(b.status) && text(b.source))
+  && list(data.portions, (p) => record(p) && text(p.id) && text(p.name) && Number.isFinite(p.wave) && Number.isFinite(p.thread) && idList(p.depends_on) && text(p.goal))
+  && list(data.log, (l) => record(l) && text(l.date) && text(l.text));
 
 const count = (items, status) => items.filter((item) => item.status === status).length;
 const percentClosed = (items) => (items.length ? Math.round((count(items, "zamkniete") / items.length) * 100) : 0);
@@ -40,7 +56,18 @@ function GroupCard({ title, description, items, active, onSelect, meta }) {
   </button>;
 }
 
-export function ProgramPlan({ data = programPlan }) {
+export function ProgramPlan({ user }) {
+  const state = useAdminRead(user, "program-plan", validProgramPlan);
+  if (state.loading) return <section aria-label="Plan prac"><p className="admin-status" role="status">Pobieranie danych…</p></section>;
+  if (state.error) return <section aria-label="Plan prac"><div className="admin-empty" role="alert"><h3>Dane niedostępne</h3><p>{state.error}</p>
+    <button type="button" className="button button-secondary" onClick={state.refresh}>Spróbuj ponownie</button></div></section>;
+  if (state.unpublished || !state.data) return <section aria-label="Plan prac"><div className="admin-empty"><h3>Plan nie został jeszcze opublikowany</h3>
+    <p>Opublikuj plan z sejfu na serwerze administracyjnym, a następnie odśwież widok.</p>
+    <button type="button" className="button button-secondary" onClick={state.refresh}>Odśwież dane</button></div></section>;
+  return <ProgramPlanView data={state.data} />;
+}
+
+function ProgramPlanView({ data }) {
   const stages = data?.stages ?? [];
   const families = data?.families ?? [];
   const items = data?.items ?? [];

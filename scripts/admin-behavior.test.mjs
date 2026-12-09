@@ -303,13 +303,30 @@ after(async () => {
   if (legalFixtureDirectory) rmSync(legalFixtureDirectory, { recursive: true, force: true });
 });
 
+const planFixture = () => {
+  const statuses = ["zamkniete", "w_toku", "gotowe", "zaplanowane", "zablokowane", "czeka_decyzja", "odroczone"];
+  return {
+    updated: "2026-12-09", source: "plan roboczy", note: "Widok planu.",
+    stages: [{ id: "S0", name: "Teraz: praca ciągła", order: 0, desc: "Jakość pytań." }, { id: "S1", name: "Program UI (po przeglądzie)", order: 1, desc: "Zadania UI." }],
+    families: [{ id: "UI", name: "Program UI", desc: "Ekrany." }, { id: "AND", name: "Android", desc: "Wydanie." }, { id: "DOC", name: "Dokumenty", desc: "Prawne." }, { id: "QST", name: "Pytania", desc: "Jakość." }],
+    items: Array.from({ length: 14 }, (_, index) => ({
+      id: `T-${index + 1}`, title: `Pozycja ${index + 1}`, family: ["UI", "AND", "DOC", "QST"][index % 4], stage: index % 2 ? "S1" : "S0",
+      status: statuses[index % statuses.length], blocker: index % 7 === 4 ? "Czeka na konto sklepu" : "", depends_on: index ? [`T-${index}`] : [], note: "", ref: "",
+    })),
+    decisions: [{ id: "O1", question: "Konto sklepu", blocks: "T-5", status: "otwarta", rec: "Opcja A", source: "plan" }],
+    blockers: [{ id: "B1", text: "Brak konta", blocks: "T-5", who: "właściciel", status: "otwarty", source: "plan" }],
+    portions: [{ id: "0", name: "Błędy", wave: 1, thread: 1, depends_on: [], goal: "Poprawność danych." }],
+    log: [{ date: "2026-12-09", text: "Wpis w dzienniku." }],
+  };
+};
+
 async function screen(t) {
   const context = await browser.newContext();
   t.after(() => context.close());
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
   page.on("pageerror", (error) => t.diagnostic(error.message));
-  const state = { reports: [entry()], privacy: [], legal: [], incidents: [], incidentDetails: {}, requests: [], handler: null };
+  const state = { plan: planFixture(), reports: [entry()], privacy: [], legal: [], incidents: [], incidentDetails: {}, requests: [], handler: null };
   await page.route(`${api}/**`, async (route) => {
     const request = route.request();
     if (request.method() === "OPTIONS") return route.fulfill({ status: 204 });
@@ -323,6 +340,12 @@ async function screen(t) {
       return route.fulfill({ json: { total: questions.length, page: 1, pageSize: 25,
         questions,
       } });
+    }
+    if (new URL(request.url()).pathname === "/v1/admin/program-plan") {
+      state.planRequests = [...(state.planRequests ?? []), request.headers().authorization];
+      if (state.plan === null) return route.fulfill({ status: 503, json: { error: { code: "program_plan_unavailable" } } });
+      if (state.plan === "error") return route.fulfill({ status: 500, json: { error: { code: "internal_error" } } });
+      return route.fulfill({ json: state.plan });
     }
     state.requests.push({ method: request.method(), path: new URL(request.url()).pathname, token: request.headers().authorization, body: request.postDataJSON() });
     if (state.handler && await state.handler(route)) return;
@@ -1713,16 +1736,17 @@ test("administrator can read question review progress by section and module", as
 });
 
 test("administrator can read the work plan by stage and family and filter it", async (t) => {
-  const { page, login } = await screen(t);
+  const { page, state, login } = await screen(t);
   await login();
   await page.getByRole("button", { name: "Plan prac", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Plan prac", exact: true })).toBeVisible();
+  assert.match(state.planRequests[0], /^Bearer .+/u);
   const table = page.getByRole("region", { name: "Tabela pozycji planu" });
   for (const header of ["ID", "Pozycja", "Status"]) {
     await expect(table.getByRole("columnheader", { name: header, exact: true })).toBeVisible();
   }
   const all = await table.locator("tbody tr:not(.admin-progress-section)").count();
-  assert.ok(all > 50);
+  assert.equal(all, 14);
   await page.getByRole("button", { name: /Program UI \(po przeglądzie/ }).click();
   const filtered = await table.locator("tbody tr:not(.admin-progress-section)").count();
   assert.ok(filtered > 0 && filtered < all);
@@ -1734,4 +1758,31 @@ test("administrator can read the work plan by stage and family and filter it", a
   if (process.env.ADMIN_SCREENSHOT_DIR) await page.screenshot({ path: resolve(process.env.ADMIN_SCREENSHOT_DIR, "admin-plan.png"), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+});
+
+test("work plan shows an empty state when no plan is published and loads it after a retry", async (t) => {
+  const { page, state, login } = await screen(t);
+  state.plan = null;
+  await login();
+  await page.getByRole("button", { name: "Plan prac", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Plan nie został jeszcze opublikowany" })).toBeVisible();
+  assert.equal(await page.getByRole("region", { name: "Tabela pozycji planu" }).count(), 0);
+  state.plan = planFixture();
+  await page.getByRole("button", { name: "Odśwież dane", exact: true }).last().click();
+  await expect(page.getByRole("region", { name: "Tabela pozycji planu" })).toBeVisible();
+});
+
+test("work plan shows a Polish error with retry for server failures and malformed data", async (t) => {
+  const { page, state, login } = await screen(t);
+  state.plan = "error";
+  await login();
+  await page.getByRole("button", { name: "Plan prac", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("Nie udało się pobrać danych");
+  state.plan = { ...planFixture(), items: [{ id: "X", title: "Zły status", family: "UI", stage: "S0", status: "nieznany", blocker: "", depends_on: [], note: "", ref: "" }] };
+  await page.getByRole("button", { name: "Spróbuj ponownie", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("Otrzymano nieprawidłowe dane");
+  state.plan = planFixture();
+  await page.getByRole("button", { name: "Spróbuj ponownie", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Tabela pozycji planu" })).toBeVisible();
+  assert.equal(await page.getByRole("alert").count(), 0);
 });

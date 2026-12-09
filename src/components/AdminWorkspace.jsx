@@ -1,16 +1,11 @@
-import { useEffect, useState } from "react";
-import { adminApiOrigin } from "../adminConfig";
+import { useState } from "react";
+import { useAdminRead } from "./useAdminRead";
 import reviewProgress from "../generated/reviewProgress.json";
 import { ProgramPlan } from "./ProgramPlan";
 
 const number = (value) => Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString("pl-PL") : "—";
 const trackLabel = (track) => track.title || track.trackId.split("-").map((word) => ({ aws: "AWS", dsa: "DSA", ai: "AI", az: "AZ" }[word] || word[0].toUpperCase() + word.slice(1))).join(" ");
 const names = { overview: "Przegląd", questions: "Baza pytań", progress: "Postęp przeglądu", plan: "Plan prac", usage: "Użycie aplikacji", reports: "Zgłoszenia" };
-const contentError = (reason) => reason === "configured_release_invalid"
-  ? "Publikacja pytań nie przeszła kontroli integralności. Sprawdź plik publikacji na serwerze."
-  : reason === "configured_release_unavailable"
-    ? "Nie można odczytać wybranej publikacji pytań. Sprawdź jej dostępność na serwerze."
-    : "Baza pytań nie jest podłączona do tego środowiska. Skonfiguruj źródło opublikowanych treści na serwerze.";
 const paths = {
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   questions: "M4 5h16v16H4z M8 2v6 M16 2v6 M8 12h8 M8 16h5",
@@ -20,40 +15,6 @@ const paths = {
   reports: "M4 3h16v13H9l-5 5z M8 7h8 M8 11h5",
 };
 
-function useAdminRead(user, path, validate) {
-  const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState({ data: null, error: "", loading: true });
-  useEffect(() => {
-    const controller = new AbortController();
-    let disposed = false;
-    setState({ data: null, error: "", loading: true });
-    const timer = setTimeout(() => {
-      controller.abort();
-      if (!disposed) setState({ data: null, loading: false, error: "Odczyt trwa zbyt długo. Spróbuj ponownie." });
-    }, 12000);
-    void (async () => {
-      try {
-        const token = await user.getIdToken(attempt > 0);
-        if (controller.signal.aborted) return;
-        const response = await fetch(`${adminApiOrigin.replace(/\/$/u, "")}/v1/admin/${path}`, {
-          headers: { authorization: `Bearer ${token}` }, signal: controller.signal,
-        });
-        const payload = await response.json();
-        if (!response.ok) throw new Error(response.status === 401 || response.status === 403
-          ? "Brak dostępu administratora. Sprawdź konto i spróbuj ponownie."
-          : payload?.error?.code === "question_inspection_unavailable"
-            ? contentError(payload.error.reason)
-            : "Nie udało się pobrać danych. Spróbuj ponownie.");
-        if (!validate(payload)) throw new Error("Otrzymano nieprawidłowe dane. Spróbuj ponownie.");
-        if (!disposed && !controller.signal.aborted) setState({ data: payload, error: "", loading: false });
-      } catch (error) {
-        if (!disposed && !controller.signal.aborted) setState({ data: null, error: error.message, loading: false });
-      } finally { clearTimeout(timer); }
-    })();
-    return () => { disposed = true; clearTimeout(timer); controller.abort(); };
-  }, [user, path, attempt, validate]);
-  return { ...state, refresh: () => setAttempt((value) => value + 1) };
-}
 const count = (value) => Number.isSafeInteger(value) && value >= 0;
 const validOverview = (data) => data?.content && Array.isArray(data.content.tracks)
   && count(data.content.publishedTracks) && (data.content.questionCount === null || count(data.content.questionCount))
@@ -330,6 +291,6 @@ export function AdminWorkspace({ user, reports, reportsReady, children }) {
   return <div className="admin-workspace"><nav className="admin-navigation" aria-label="Obszary administracji">
     {Object.entries(names).map(([key, label]) => <button key={key} aria-current={view === key ? "page" : undefined} onClick={() => { setView(key); if (key !== "questions") setTrack(""); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d={paths[key]} /></svg>{label}{key === "reports" && reportsReady && <span className="admin-nav-count">{reports.length}</span>}</button>)}
   </nav><div className="admin-content">
-    {view === "reports" ? children : view === "progress" ? <ReviewProgress /> : view === "plan" ? <ProgramPlan /> : view === "questions" ? <Questions user={user} initialTrack={track} /> : <Overview user={user} usageOnly={view === "usage"} openQuestions={(id) => { setTrack(id); setView("questions"); }} />}
+    {view === "reports" ? children : view === "progress" ? <ReviewProgress /> : view === "plan" ? <ProgramPlan user={user} /> : view === "questions" ? <Questions user={user} initialTrack={track} /> : <Overview user={user} usageOnly={view === "usage"} openQuestions={(id) => { setTrack(id); setView("questions"); }} />}
   </div></div>;
 }
