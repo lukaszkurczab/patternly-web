@@ -671,10 +671,10 @@
    "title": "Błąd „Patternly is unavailable” przy FESD / AWS SAA / AZ-104",
    "family": "UI",
    "stage": "S1",
-   "status": "zaplanowane",
+   "status": "w_toku",
    "blocker": "",
    "depends_on": [],
-   "note": "",
+   "note": "09.12: nie odtworzono na świeżym buildzie z main (FESD, AWS SAA, AZ-104, GCP ACE ładują Today). Do decyzji: obniżyć priorytet; zostaje logowanie przyczyny w catch i test dziewięciu ścieżek.",
    "ref": "",
    "priority": "P1",
    "size": "L",
@@ -1774,8 +1774,8 @@
    "id": "D9",
    "question": "Lokalny build Xcode na symulator (bez EAS) do potwierdzenia TRACK-LOAD-01 i do regresji — wymaga miejsca na dysku (DISK-CLEANUP-01).",
    "blocks": "TRACK-LOAD-01, UI-21",
-   "status": "otwarta",
-   "rec": "",
+   "status": "podjeta",
+   "rec": "Zatwierdzone 09.12.2026: lokalny build Xcode na symulator bez EAS; wykonany (0 błędów).",
    "source": "UI"
   },
   {
@@ -1958,6 +1958,10 @@
   {
    "date": "2026-12-09",
    "text": "Utworzono połączony widok: pozycje starego planu (ścieżka wydania Android/iOS, CLOUD, jakość pytań, nauka, dokumentacja) + program UI. Statusy odczytane z planu z 08.12 i dziennika 09.12."
+  },
+  {
+   "date": "2026-12-09",
+   "text": "D9 zatwierdzone i wykonane: lokalny build Xcode z main 897079aa. TRACK-LOAD-01 nie odtworzono na świeżym buildzie (FESD, AWS SAA, AZ-104, GCP ACE ładują Today, z backendem i bez). Dane gościa na symulatorze wyczyszczone (zgoda właściciela)."
   },
   {
    "date": "2026-12-09",
