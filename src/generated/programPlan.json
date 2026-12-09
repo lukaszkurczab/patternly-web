@@ -656,6 +656,17 @@
    "ref": ""
   },
   {
+   "id": "DOC-8",
+   "title": "ADMIN-LOCAL-01: naprawa lokalnego launchera panelu admina (npm run dev:admin)",
+   "family": "DOC",
+   "stage": "S0",
+   "status": "gotowe",
+   "blocker": "",
+   "depends_on": [],
+   "note": "Trzy przyczyny w Błędy.md; obejście działa (09.12). Nie blokuje programu UI.",
+   "ref": ""
+  },
+  {
    "id": "TRACK-LOAD-01",
    "title": "Błąd „Patternly is unavailable” przy FESD / AWS SAA / AZ-104",
    "family": "UI",
@@ -1940,6 +1951,10 @@
   }
  ],
  "log": [
+  {
+   "date": "2026-12-09",
+   "text": "Panel admina: zakładka „Plan prac” na gałęzi feat/admin-program-plan; lokalny launcher dev:admin nie działa na bieżącym main (ADMIN-LOCAL-01) — podgląd uruchomiony obejściem pod http://127.0.0.1:25173/admin."
+  },
   {
    "date": "2026-12-09",
    "text": "Utworzono połączony widok: pozycje starego planu (ścieżka wydania Android/iOS, CLOUD, jakość pytań, nauka, dokumentacja) + program UI. Statusy odczytane z planu z 08.12 i dziennika 09.12."
