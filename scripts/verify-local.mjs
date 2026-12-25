@@ -61,8 +61,23 @@ for (const forbidden of [
   /Admin sign in/u,
   /VITE_ADMIN_/u,
   /Panel jest niedostępny/u,
-  /firebase\/auth/u,
 ]) assert.doesNotMatch(builtText, forbidden, `Public dist contains ${forbidden}.`);
+
+// Firebase Auth ships only to the account-deletion page (sign-in to delete an account there):
+// nothing another page can load, directly or through a lazy chunk, may contain it.
+const scripts = await Promise.all(builtFiles.filter((path) => path.endsWith(".js")).map(async (path) => ({ name: path.slice(path.lastIndexOf("/") + 1), text: await readFile(path, "utf8") })));
+for (const page of builtFiles.filter((path) => path.endsWith(".html") && !path.endsWith("/account-deletion.html"))) {
+  const loaded = [await readFile(page, "utf8")];
+  const seen = new Set();
+  for (let index = 0; index < loaded.length; index += 1) {
+    for (const script of scripts) {
+      if (seen.has(script.name) || !loaded[index].includes(script.name)) continue;
+      seen.add(script.name);
+      loaded.push(script.text);
+    }
+  }
+  assert.doesNotMatch(loaded.join("\n"), /firebase\/auth/u, `${page} can load Firebase Auth.`);
+}
 
 const sourceMain = await readFile(resolve(root, "src/main.jsx"), "utf8");
 const sourceAdminMain = await readFile(resolve(root, "src/adminMain.jsx"), "utf8");

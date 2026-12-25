@@ -122,6 +122,9 @@ jobs:
       - name: Test mounted admin behavior
         run: npm run test:admin-behavior
 
+      - name: Test account deletion on the public page
+        run: npm run test:account-deletion
+
       - name: Test public pages and built demo in browser
         run: npm run test:public-site:browser
 

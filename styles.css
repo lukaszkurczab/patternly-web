@@ -229,6 +229,20 @@ h3 { font-size: 19px; font-weight: 620; line-height: 1.3; margin-bottom: 9px; }
 .legal-copy h2 { color: var(--text); font-size: 20px; line-height: 1.3; margin: 2em 0 .6em; }
 .legal-copy ol, .legal-copy ul { margin: 0 0 1.25em; padding-left: 1.4em; }
 .legal-copy a { color: var(--mint); }
+.deletion-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); margin: 0 0 1.25em; padding: 24px; }
+.deletion-panel p { white-space: normal; }
+.deletion-panel p:last-child { margin-bottom: 0; }
+.deletion-panel form { display: grid; gap: 16px; }
+.deletion-panel label { color: var(--text); display: grid; font-size: 14px; gap: 6px; max-width: 420px; }
+.deletion-panel input:not([type="checkbox"]) { background: var(--canvas); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); font: inherit; min-height: 44px; padding: 8px 12px; }
+.deletion-panel .deletion-confirm { align-items: flex-start; display: flex; gap: 12px; max-width: none; }
+.deletion-panel .deletion-confirm input { accent-color: var(--mint-strong); flex: 0 0 auto; height: 20px; margin-top: 4px; width: 20px; }
+.deletion-panel .button { cursor: pointer; }
+.deletion-panel .button:disabled { cursor: not-allowed; opacity: .55; }
+.deletion-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.deletion-message { color: var(--warning); }
+.button-danger { background: #ff8a80; color: var(--canvas); }
+.button-danger:hover { background: #ffa69e; }
 .legal-footer { border-top: 1px solid var(--border); display: flex; gap: 24px; justify-content: center; padding: 24px; }
 .legal-footer a { color: var(--mint); }
 

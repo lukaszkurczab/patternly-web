@@ -1,4 +1,7 @@
+import { accountDeletionConfig } from "../accountDeletionConfig.js";
+import { AccountDeletionPanel } from "../components/AccountDeletionPanel";
 import { Brand } from "../components/Brand";
+import { useClientReady } from "../hooks/useClientReady";
 import { PUBLIC_LEGAL_TITLES, publicLegalPath } from "../publicLegalLocales.js";
 
 // shortcut: the address and periods below repeat the APP legal config (privacy.privacyEmail,
@@ -7,6 +10,8 @@ import { PUBLIC_LEGAL_TITLES, publicLegalPath } from "../publicLegalLocales.js";
 const PRIVACY_EMAIL = "privacy@patternly.it";
 
 export function AccountDeletionPage() {
+  // Client only and only with a complete public config: the prerendered page keeps the paths below.
+  const deletionOnPage = useClientReady() && accountDeletionConfig !== null;
   return (
     <>
       <header className="legal-header"><Brand className="legal-brand" /></header>
@@ -24,6 +29,13 @@ export function AccountDeletionPage() {
             <li>Confirm your identity with your password or your sign-in provider.</li>
             <li>Press and hold the delete button for at least 3 seconds.</li>
           </ol>
+
+          {deletionOnPage ? (
+            <>
+              <h2>Delete your account on this page</h2>
+              <AccountDeletionPanel config={accountDeletionConfig} />
+            </>
+          ) : null}
 
           <h2>Request deletion without the app</h2>
           <p>If you cannot use the app, send an email to <a href={`mailto:${PRIVACY_EMAIL}?subject=Delete%20my%20Patternly%20account`}>{PRIVACY_EMAIL}</a> from the email address of your account and ask us to delete it. We may ask you to confirm your identity. We answer within one month.</p>
