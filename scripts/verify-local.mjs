@@ -47,6 +47,8 @@ const builtFiles = await files(dist);
 assert.ok(builtFiles.some((path) => path.endsWith("/index.html")));
 assert.ok(builtFiles.some((path) => path.endsWith("/privacy.html")));
 assert.ok(builtFiles.some((path) => path.endsWith("/terms.html")));
+const accountDeletion = await readFile(builtFiles.find((path) => path.endsWith("/account-deletion.html")), "utf8");
+for (const required of [/Delete your Patternly account/u, /mailto:privacy@patternly\.it/u, /What is kept, and for how long/u, /noindex, nofollow/u]) assert.match(accountDeletion, required);
 assert.ok(!builtFiles.some((path) => path.endsWith("/admin.html")));
 const textAssets = builtFiles.filter((path) => /\.(?:html|js|css|json|svg)$/u.test(path));
 const builtText = (await Promise.all(textAssets.map((path) => readFile(path, "utf8")))).join("\n");

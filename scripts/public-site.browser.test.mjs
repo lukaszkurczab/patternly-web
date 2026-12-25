@@ -127,6 +127,8 @@ test('public pages hydrate, remain readable without JS, and fit responsive width
       assert.ok(await staticPage.locator('.legal-copy').isVisible());
       assert.ok(await staticPage.locator('select').isDisabled());
     }
+    await staticPage.goto(base + '/account-deletion.html');
+    assert.equal(await staticPage.locator('h1').textContent(), 'Delete your Patternly account');
     await staticPage.goto(base + '/terms.html#support');
     assert.equal(await staticPage.locator('#support').count(), 1);
     // Poll from Node: page waitForFunction uses a page timer/RAF, disabled in this context.

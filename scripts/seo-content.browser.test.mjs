@@ -21,7 +21,7 @@ const fixture = createAppProducedPublicLegalTestArtifact();
 test('route projection excludes unavailable locales and never advertises UNAPPROVED drafts', () => {
   const pages = publicPages(fixture);
   assert.deepEqual(pages.filter((page) => page.indexable).map((page) => page.path), marketingPaths);
-  assert.equal(pages.length, 19);
+  assert.equal(pages.length, 20);
   for (const path of legalPaths) {
     assert.equal(publicLegalRoute(path, fixture)?.locale, path.split('/').length === 2 ? 'en' : path.split('/')[1]);
     const transformed = publicSitePlugin(fixture, true).transformIndexHtml('<html><head></head></html>', { filename: '/privacy.html' });

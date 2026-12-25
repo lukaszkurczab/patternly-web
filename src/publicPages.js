@@ -15,6 +15,8 @@ export function publicPages(legal) {
       // A production export still requires the separate, complete R01 acceptance before publication.
       indexable: legal.testOnly === false,
     }))),
+    // Google Play requires a public address for account deletion. Same draft rule as the legal pages.
+    { path: '/account-deletion', template: 'account-deletion.html', kind: 'accountDeletion', locale: 'en', title: 'Delete your account — Patternly', description: 'How to delete a Patternly account and what happens to your data.', indexable: legal.testOnly === false },
   ];
 }
 

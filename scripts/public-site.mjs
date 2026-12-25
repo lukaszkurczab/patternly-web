@@ -49,9 +49,10 @@ export function publicSitePlugin(legal, localTest) {
         const { PublicPage } = await server.ssrLoadModule('/src/pages/PublicPage.jsx');
         const { PublicTrackPage } = await server.ssrLoadModule('/src/pages/PublicTrackPage.jsx');
         const { PublicLegalPage } = await server.ssrLoadModule('/src/pages/PublicLegalPage.jsx');
+        const { AccountDeletionPage } = await server.ssrLoadModule('/src/pages/AccountDeletionPage.jsx');
         const templates = Object.fromEntries(await Promise.all([...new Set(pages.map((page) => page.template))].map(async (name) => [name, await readFile(resolve(output, name), 'utf8')])));
         for (const page of pages) {
-          const component = page.kind === 'home' ? createElement(PublicPage) : page.kind === 'track' ? createElement(PublicTrackPage, { page }) : createElement(PublicLegalPage, { document: page.document, initialLocale: page.locale });
+          const component = page.kind === 'home' ? createElement(PublicPage) : page.kind === 'track' ? createElement(PublicTrackPage, { page }) : page.kind === 'accountDeletion' ? createElement(AccountDeletionPage) : createElement(PublicLegalPage, { document: page.document, initialLocale: page.locale });
           let html = pageShell(templates[page.template], page);
           if (!html.includes('<div id="root"></div>')) throw new Error(`Prerender root missing for ${page.path}.`);
           const tags = metadataTags(page, pages, localTest).map(({ tag, attrs }) => renderToStaticMarkup(createElement(tag, attrs))).join('\n');

@@ -53,6 +53,7 @@ export default defineConfig(({ mode }) => {
           index: resolve(projectRoot, "index.html"),
           privacy: resolve(projectRoot, "privacy.html"),
           terms: resolve(projectRoot, "terms.html"),
+          accountDeletion: resolve(projectRoot, "account-deletion.html"),
         },
       },
     },
