@@ -66,7 +66,6 @@ export function AccountDeletionPanel({ config }) {
   const [confirmed, setConfirmed] = useState(false);
   const [proofId, setProofId] = useState("");
   const disposed = useRef(false);
-  const statusUrl = `${config.apiOrigin}/v1/web/account/deletion/status`;
 
   // Asks the backend to finish and report the operation:
   // "complete" (shown as deleted), "absent" (never recorded, nothing deleted), "pending" or "unreachable".
@@ -75,7 +74,7 @@ export function AccountDeletionPanel({ config }) {
     for (let attempt = 0; attempt < STATUS_ATTEMPTS && !disposed.current; attempt += 1) {
       if (attempt > 0) await new Promise((resolve) => { setTimeout(resolve, STATUS_DELAY_MS); });
       try {
-        const response = await post(statusUrl, operation);
+        const response = await post(`${config.apiOrigin}/v1/web/account/deletion/status`, operation);
         answered = true;
         if (response.status === 404) {
           clearPending();
