@@ -252,7 +252,7 @@ function TrackCard({ track, selected, onSelectTrack, ready }) {
         </ul>
         <div className="track-actions">
           <button disabled={!ready} aria-pressed={demo ? selected : undefined} className="track-demo-button" onClick={() => onSelectTrack(demo ? track.id : sampleByField[track.field])} type="button">{track.demoAction ?? "See how a question works"}</button>
-          {guide ? <a className="track-guide-link" href={guide.path}>Read the practice guide</a> : null}
+          <a className="track-guide-link" href={guide.path}>{track.field === "interview" ? "How to prepare for the interview" : "How to prepare for the exam"}</a>
         </div>
         <p className="track-legal-note">{track.legalNote ?? "Independent study content for interview practice."}</p>
       </div>

@@ -6,6 +6,8 @@ import { AppAvailability } from '../components/AppAvailability';
 
 const legal = __PATTERNLY_PUBLIC_LEGAL__;
 
+const entries = (items) => items.map(([lead, detail]) => <li key={lead}><strong>{lead}</strong> {detail}</li>);
+
 export function PublicTrackPage({ page }) {
   useEffect(() => {
     document.documentElement.lang = "en";
@@ -22,7 +24,9 @@ export function PublicTrackPage({ page }) {
       <div className="article-body">
       {page.sections.map((section) => <section key={section.heading}>
         <h2>{section.heading}</h2>
-        {section.steps && <ol>{section.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
+        {section.facts && <dl>{section.facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>}
+        {section.steps && <ol>{entries(section.steps)}</ol>}
+        {section.tips && <ul>{entries(section.tips)}</ul>}
         {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </section>)}
       <section><h2>Sources and further study</h2><ul>{page.sources.map((source) => <li key={source.url}><a href={source.url}>{source.label}</a><p>{source.note}</p></li>)}</ul><p>This guide is published by {legal.publicProfile.operator.legalName.en}. For a content issue, <a href={`mailto:${encodeURIComponent(legal.publicProfile.operator.email.en)}`}>email the Patternly operator</a> with the track and the point you want to check.</p></section>

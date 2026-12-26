@@ -205,11 +205,8 @@ for (const [file, heading] of [['index.html', 'Build '], ['privacy.html', 'Priva
 for (const file of ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'social-preview.png', '404.html']) await readFile(resolve(dist, file));
 assert.match(await readFile(resolve(dist, 'robots.txt'), 'utf8'), /Disallow: \//u);
 const sitemap = await readFile(resolve(dist, 'sitemap.xml'), 'utf8');
-assert.equal((sitemap.match(/<loc>/gu) || []).length, 5);
-assert.match(sitemap, /https:\/\/patternly\.it\/tracks\/coding-interview/u);
-assert.match(sitemap, /https:\/\/patternly\.it\/tracks\/backend-system-design-interview/u);
-assert.match(sitemap, /https:\/\/patternly\.it\/tracks\/aws-solutions-architect-associate/u);
-assert.match(sitemap, /https:\/\/patternly\.it\/tracks\/claude-architecture-practice/u);
+assert.equal((sitemap.match(/<loc>/gu) || []).length, 10);
+for (const path of ["coding-interview", "backend-system-design-interview", "object-oriented-design-interview", "frontend-system-design-interview", "google-cloud-associate-cloud-engineer", "aws-solutions-architect-associate", "azure-az-104", "azure-ai-fundamentals-ai-901", "claude-architecture-practice"]) assert.ok(sitemap.includes(`https://patternly.it/tracks/${path}<`), path);
 assert.doesNotMatch(sitemap, /privacy|terms/u, 'UNAPPROVED test legal must not be advertised in the sitemap.');
 assert.doesNotMatch(sitemap, /admin|privacy-request/u);
 assert.match(await readFile(resolve(dist, '404.html'), 'utf8'), /name="robots" content="noindex"/u);
