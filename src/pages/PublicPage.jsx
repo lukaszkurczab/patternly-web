@@ -2,6 +2,7 @@ import { useClientReady } from "../hooks/useClientReady";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppAvailability } from "../components/AppAvailability";
 import { Brand } from "../components/Brand";
+import { HeroLight } from "../components/HeroLight";
 import { InteractiveQuestion } from "../components/InteractiveQuestion";
 import { TrackArt } from "../components/TrackArt";
 import { Reveal, useReveal } from "../hooks/useReveal";
@@ -47,7 +48,7 @@ function Header() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header className="site-header site-header-floating">
       <div className="header-inner">
         <Brand />
         <nav className="main-nav" aria-label="Main navigation">
@@ -69,7 +70,7 @@ function Header() {
             <span className="nav-menu-toggle-label">Menu</span>
             <span className="nav-menu-toggle-icon" aria-hidden="true">{menuOpen ? "−" : "+"}</span>
           </button>
-          <a className="button button-small button-primary nav-action" href="#session" onClick={closeMenu}>Try a question</a>
+          <a className="button button-small button-light nav-action" href="#session" onClick={closeMenu}>Try a question</a>
           <div ref={menuRef} className={`compact-navigation ${menuOpen ? "is-open" : ""}`.trim()} id="compact-navigation">
             <a href="#product" onClick={closeMenu}>Overview</a>
             <a href="#method" onClick={closeMenu}>How it works</a>
@@ -82,17 +83,29 @@ function Header() {
   );
 }
 
-function Hero({ selectedTrack, question, titleRef }) {
+const demoTracks = tracks.filter((track) => demosByTrackId.has(track.id));
+
+function Hero({ selectedTrack, question, titleRef, onSelectTrack, ready }) {
+  const light = useRef({ index: -1, state: "neutral" });
+  const stage = useScrollProgress();
   return (
-    <section className="hero section-shell" id="product" aria-labelledby="hero-title">
-      <Reveal className="hero-copy">
-        <h1 id="hero-title"><span className="hero-line"><span>Build confidence</span></span> <span className="hero-line"><span>through practice.</span></span></h1>
-        <div className="hero-lead">
-          <p className="hero-description">Practice for technical interviews and cloud certifications, one clear question at a time. Try one here, no account needed.</p>
-          <AppAvailability className="hero-note" />
+    <section className="hero" id="product" aria-labelledby="hero-title">
+      <HeroLight signal={light} />
+      <Reveal className="hero-copy section-shell">
+        <h1 id="hero-title"><span>Build confidence</span> <span>through practice.</span></h1>
+        <p className="hero-description">Practice for technical interviews and cloud certifications, one clear question at a time.</p>
+        <div className="hero-actions">
+          <a className="button button-light" href="#session">Try a question</a>
+          <a className="button button-quiet" href="#tracks">See all nine tracks</a>
         </div>
+        <AppAvailability className="hero-note" />
       </Reveal>
-      <Reveal className="hero-practice"><InteractiveQuestion key={`${selectedTrack.id}:${question.provenance.questionId}`} demo={question} progressNote={selectedTrack.demoNote} titleRef={titleRef} trackLabel={selectedTrack.demoLabel} /></Reveal>
+      <div className="hero-stage section-shell" ref={stage}>
+        <Reveal className="hero-practice"><InteractiveQuestion key={`${selectedTrack.id}:${question.provenance.questionId}`} demo={question} progressNote={selectedTrack.demoNote} signal={light} titleRef={titleRef} trackLabel={selectedTrack.demoLabel} /></Reveal>
+      </div>
+      <div className="demo-switch" role="group" aria-label="Example question">
+        {demoTracks.map((track) => <button aria-pressed={track.id === selectedTrack.id} disabled={!ready} key={track.id} onClick={() => onSelectTrack(track.id)} type="button">{track.demoLabel}</button>)}
+      </div>
     </section>
   );
 }
@@ -115,7 +128,9 @@ function MethodSection() {
             {methodSteps.map(({ title, text }, index) => <article className="method-step" data-active={index === step || undefined} key={title}><h3>{title}</h3><div><p>{text}</p></div></article>)}
           </div>
           <div className="method-model" aria-hidden="true">
-            <div className="method-slabs">{["A", "B", "C", "D"].map((letter) => <div className="method-slab" key={letter}><span>{letter}</span>{letter === "B" ? <svg viewBox="0 0 200 120"><path pathLength="1" d="M4 12h178" /><path pathLength="1" d="M4 44h150" /><path pathLength="1" d="M4 76h186" /><path pathLength="1" d="M4 108h96" /></svg> : null}</div>)}</div>
+            <div className="method-phone">
+              {["practice", "today"].map((screen) => <img key={screen} data-screen={screen} src={`/app-preview/${screen}-ios.png`} alt="" width="1206" height="2622" loading="lazy" decoding="async" />)}
+            </div>
           </div>
         </div>
       </div>
@@ -244,7 +259,7 @@ export function PublicPage() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
-      <main id="main-content" tabIndex={-1}><Hero selectedTrack={selectedTrack} question={selectedQuestion} titleRef={questionTitleRef} /><MethodSection /><AppSection /><TracksSection ready={ready} selectedTrackId={selectedTrackId} onSelectTrack={selectTrack} /><HelpSection /></main>
+      <main id="main-content" tabIndex={-1}><Hero selectedTrack={selectedTrack} question={selectedQuestion} titleRef={questionTitleRef} onSelectTrack={selectTrack} ready={ready} /><MethodSection /><AppSection /><TracksSection ready={ready} selectedTrackId={selectedTrackId} onSelectTrack={selectTrack} /><HelpSection /></main>
       <Footer />
     </>
   );
