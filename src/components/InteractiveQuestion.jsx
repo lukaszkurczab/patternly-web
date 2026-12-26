@@ -1,6 +1,9 @@
 import { AppAvailability } from "./AppAvailability";
 import { useClientReady } from "../hooks/useClientReady";
 import { useEffect, useState } from "react";
+import { pointerLight } from "../pointerLight.js";
+
+const moveLight = pointerLight("label");
 
 export function InteractiveQuestion({ demo, trackLabel, progressNote, signal, titleRef }) {
   const ready = useClientReady();
@@ -25,16 +28,6 @@ export function InteractiveQuestion({ demo, trackLabel, progressNote, signal, ti
   // The light behind the page follows the chosen answer and its result.
   const selectedIndex = options.findIndex((option) => option.optionId === selected);
   useEffect(() => { if (signal) signal.current = { index: selectedIndex, state }; }, [selectedIndex, signal, state]);
-
-  // Fine pointers drag a light along the edges of the answers.
-  const moveLight = (event) => {
-    if (event.pointerType !== "mouse") return;
-    for (const label of event.currentTarget.querySelectorAll("label")) {
-      const face = label.getBoundingClientRect();
-      label.style.setProperty("--light-x", `${Math.round(event.clientX - face.left)}px`);
-      label.style.setProperty("--light-y", `${Math.round(event.clientY - face.top)}px`);
-    }
-  };
 
   return (
     <section className="practice-panel" id="session" aria-labelledby="session-title" data-state={state}>

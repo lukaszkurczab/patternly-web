@@ -17,7 +17,7 @@ export function PublicTrackPage({ page }) {
     <main className="track-guide" id="main-content" tabIndex={-1}>
       <Reveal className="article-hero">
         <div><h1>{page.heading}</h1><p className="track-guide-intro">{page.introduction}</p></div>
-        <TrackArt trackId={page.trackId} />
+        <div className="track-stage"><TrackArt trackId={page.trackId} /></div>
       </Reveal>
       <div className="article-body">
       {page.sections.map((section) => <section key={section.heading}>

@@ -50,9 +50,11 @@ function createProgram(gl) {
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
 
+const unanswered = { current: { index: -1, state: "neutral" } };
+
 // `signal.current` is { index, state } from the practice question. Without WebGL the CSS glow
 // behind the canvas stays; with reduced motion a single finished frame is drawn.
-export function HeroLight({ signal }) {
+export function HeroLight({ signal = unanswered }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -78,7 +80,8 @@ export function HeroLight({ signal }) {
     let start;
     let frame = 0;
 
-    const draw = (now) => {
+    const draw = (now, top) => {
+      start ??= now;
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       const scale = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -98,7 +101,7 @@ export function HeroLight({ signal }) {
       gl.uniform1f(uniform.scale, scale);
       gl.uniform1f(uniform.time, reduced.matches ? 2 : seconds);
       gl.uniform1f(uniform.enter, reduced.matches ? 1 : 1 - (1 - clamp((seconds - .25) / 2.2)) ** 3);
-      gl.uniform1f(uniform.open, reduced.matches ? 0 : clamp(window.scrollY / 700));
+      gl.uniform1f(uniform.open, reduced.matches ? 0 : clamp(-top / 700));
       gl.uniform2f(uniform.pointer, pointer[0], pointer[1]);
       gl.uniform4f(uniform.lit, ...lit);
       gl.uniform3f(uniform.tint, ...tint);
@@ -106,8 +109,8 @@ export function HeroLight({ signal }) {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const loop = (now) => {
-      start ??= now;
-      if (reduced.matches || canvas.getBoundingClientRect().bottom > 0) draw(now);
+      const { top, bottom } = canvas.getBoundingClientRect();
+      if (reduced.matches || (bottom > 0 && top < window.innerHeight)) draw(now, top);
       frame = reduced.matches ? 0 : requestAnimationFrame(loop);
     };
     const restart = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(loop); };

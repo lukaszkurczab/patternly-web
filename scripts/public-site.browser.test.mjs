@@ -51,8 +51,8 @@ test('public pages hydrate, remain readable without JS, and fit responsive width
         'Android is planned first; iOS will follow. Neither app is available to download yet.',
       ]);
       assert.equal(await page.locator('a[href*="apps.apple.com"], a[href*="play.google.com"]').count(), 0);
-      await page.locator('.app-previews').scrollIntoViewIfNeeded();
-      for (const previewImage of await page.locator('.app-previews img').all()) {
+      await page.locator('.method-phone').scrollIntoViewIfNeeded();
+      for (const previewImage of await page.locator('.method-phone img').all()) {
         await previewImage.scrollIntoViewIfNeeded();
         await previewImage.evaluate((element) => element.decode());
         assert.equal(await previewImage.evaluate((element) => element.naturalWidth), 1206);
@@ -116,8 +116,8 @@ test('public pages hydrate, remain readable without JS, and fit responsive width
     assert.ok(await staticPage.locator('#tracks h2').isVisible());
     await staticPage.locator('#help details').last().locator('summary').click();
     await staticPage.getByRole('link', { name: 'Email the Patternly operator' }).waitFor({ timeout: 2000 });
-    assert.ok(await staticPage.locator('#app h2').isVisible());
-    assert.ok(await staticPage.locator('.app-previews img').count() > 0);
+    assert.ok(await staticPage.locator('#method h2').isVisible());
+    assert.ok(await staticPage.locator('.method-phone img').count() === 3);
     assert.equal(await staticPage.locator('#tracks .reveal').first().evaluate((element) => getComputedStyle(element).opacity), '1');
     assert.ok(await staticPage.locator('.no-script-nav a').first().isVisible());
     assert.equal(await staticPage.locator('#session input:enabled').count(), 0);

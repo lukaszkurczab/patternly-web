@@ -9,6 +9,7 @@ import { TrackArt } from "../components/TrackArt";
 import { Reveal, useReveal } from "../hooks/useReveal";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import demoCatalog from "../generated/demoQuestions.json";
+import { pointerLight } from "../pointerLight.js";
 import { publicTrackPages } from "../publicTrackPages.js";
 
 const publicLegal = __PATTERNLY_PUBLIC_LEGAL__;
@@ -18,11 +19,11 @@ const tracks = [
   { id: "backend-system-design-interview", name: "Backend System Design Interview", focus: "Design reliable systems and explain your choices." },
   { id: "object-oriented-design-interview", name: "Object-Oriented Design Interview", focus: "Turn requirements into clear, flexible object designs." },
   { id: "frontend-system-design-interview", name: "Frontend System Design Interview", focus: "Plan interfaces that stay fast as they grow." },
-  { id: "google-cloud-associate-cloud-engineer", name: "Google Cloud Associate Cloud Engineer", focus: "Practice running and managing Google Cloud services.", legalNote: "Independent study content. Not affiliated with or endorsed by Google." },
-  { id: "aws-certified-solutions-architect-associate", name: "AWS Certified Solutions Architect - Associate", focus: "Choose AWS services for real-world needs.", legalNote: "Independent study content. Not affiliated with or endorsed by Amazon Web Services.", demoLabel: "AWS certification", demoAction: "Try an AWS question", demoNote: "This AWS certification example uses one Free practice question. It does not save your progress or schedule reviews." },
-  { id: "microsoft-azure-administrator-associate-az-104", name: "Microsoft Azure Administrator Associate AZ-104", focus: "Practice setting up and troubleshooting Azure.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
-  { id: "microsoft-azure-ai-fundamentals-ai-901", name: "Microsoft Azure AI Fundamentals AI-901", focus: "Learn AI concepts and when to use Azure AI services.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
-  { id: "claude-certified-architect-professional-certification", name: "Claude Certified Architect – Professional", focus: "Independent practice for designing and operating production Claude systems, from solution architecture and evaluation to governance and delivery.", legalNote: "Independent study content. Not affiliated with or endorsed by Anthropic." },
+  { id: "google-cloud-associate-cloud-engineer", field: "cloud", name: "Google Cloud Associate Cloud Engineer", focus: "Practice running and managing Google Cloud services.", legalNote: "Independent study content. Not affiliated with or endorsed by Google." },
+  { id: "aws-certified-solutions-architect-associate", field: "cloud", name: "AWS Certified Solutions Architect - Associate", focus: "Choose AWS services for real-world needs.", legalNote: "Independent study content. Not affiliated with or endorsed by Amazon Web Services.", demoLabel: "AWS certification", demoAction: "Try an AWS question", demoNote: "This AWS certification example uses one Free practice question. It does not save your progress or schedule reviews." },
+  { id: "microsoft-azure-administrator-associate-az-104", field: "cloud", name: "Microsoft Azure Administrator Associate AZ-104", focus: "Practice setting up and troubleshooting Azure.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
+  { id: "microsoft-azure-ai-fundamentals-ai-901", field: "ai", name: "Microsoft Azure AI Fundamentals AI-901", focus: "Learn AI concepts and when to use Azure AI services.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
+  { id: "claude-certified-architect-professional-certification", field: "ai", name: "Claude Certified Architect – Professional", focus: "Independent practice for designing and operating production Claude systems, from solution architecture and evaluation to governance and delivery.", legalNote: "Independent study content. Not affiliated with or endorsed by Anthropic." },
 ];
 const demosByTrackId = new Map(demoCatalog.demos.map((demo) => [demo.provenance.trackId, demo]));
 
@@ -112,14 +113,21 @@ function Hero({ selectedTrack, question, titleRef, onSelectTrack, ready }) {
 }
 
 const methodSteps = [
+  { title: "Choose a topic.", text: "Browse tracks and topics. Access depends on the topic and mode you select." },
   { title: "Answer.", text: "Choose the option that makes the most sense to you." },
   { title: "See why.", text: "Read feedback that connects the answer to the idea behind it." },
-  { title: "Try again.", text: "Return to the question with a clearer understanding." },
+  { title: "Come back.", text: "The app keeps your learning history. This website demo does not save progress or schedule reviews." },
+];
+// Each screen starts to move at its own step; the question stays for two of them.
+const methodScreens = [
+  { screen: "topics", from: 0, alt: "Coding Interview practice screen with an active topic, practice modes and a Premium label on Coding Mock Interview." },
+  { screen: "practice", from: 1, alt: "Practice question with the correct answer highlighted and its explanation below." },
+  { screen: "today", from: 3, alt: "Today screen for Coding Interview showing ten answers recorded this week on a fictional profile." },
 ];
 
 const phaseAt = (enter, start) => enter >= start ? "playing" : enter > 0 ? "waiting" : "still";
 
-// The phones turn a little towards a mouse pointer.
+// The phone turns a little towards a mouse pointer.
 function turnToPointer(event) {
   if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const box = event.currentTarget.getBoundingClientRect();
@@ -135,25 +143,26 @@ function MethodSection() {
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState("still");
   const ref = useScrollProgress((through, enter) => {
-    setStep(Math.min(2, Math.floor(through * 3)));
+    setStep(Math.min(3, Math.floor(through * 4)));
     setPhase(phaseAt(enter, .75));
   });
   return (
-    <section className="method" id="method" aria-labelledby="method-title" data-step={step} ref={ref}>
-      <div className="method-stage" onPointerLeave={turnBack} onPointerMove={turnToPointer}>
+    <section className="method" id="method" aria-labelledby="method-title" data-step={step}>
+      <div className="method-scroll" ref={ref}><div className="method-stage" onPointerLeave={turnBack} onPointerMove={turnToPointer}>
         <div className="method-inner">
           <h2 id="method-title">Learn from the answer.</h2>
           <div className="method-steps">
             {methodSteps.map(({ title, text }, index) => <article className="method-step" data-active={index === step || undefined} key={title}><h3>{title}</h3><div><p>{text}</p></div></article>)}
           </div>
-          <div className="method-model" aria-hidden="true">
+          <div className="method-model">
+            <UnansweredFilter />
             <div className="method-phone">
-              <AppScreen phase={phase} screen="practice" />
-              <AppScreen phase={phase === "playing" && step < 2 ? "waiting" : phase} screen="today" />
+              {methodScreens.map(({ screen, from, alt }) => <AppScreen alt={alt} key={screen} phase={phase === "playing" && step < from ? "waiting" : phase} screen={screen} />)}
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
+      <p className="app-preview-note">Actual screens from the iOS development version, using a fictional profile and demonstration practice history. Premium access is enabled locally; no purchase is shown.</p>
     </section>
   );
 }
@@ -162,8 +171,8 @@ function TrackCard({ track, selected, onSelectTrack, ready }) {
   const ref = useReveal();
   const guide = publicTrackPages.find((page) => page.trackId === track.id);
   return (
-    <article className="track-card" id={track.id} data-track-id={track.id} ref={ref}>
-      <TrackArt trackId={track.id} />
+    <article className="track-card" id={track.id} data-track-id={track.id} data-field={track.field} ref={ref}>
+      <div className="track-stage"><TrackArt trackId={track.id} /></div>
       <div className="track-copy">
         <h3>{track.name}</h3>
         <p>{track.focus}</p>
@@ -173,9 +182,12 @@ function TrackCard({ track, selected, onSelectTrack, ready }) {
           {guide ? <a className="track-guide-link" href={guide.path}>Read the practice guide</a> : null}
         </div> : null}
       </div>
+      <i className="rim" aria-hidden="true" />
     </article>
   );
 }
+
+const lightTracks = pointerLight(".track-card");
 
 function TracksSection({ selectedTrackId, onSelectTrack, ready }) {
   return (
@@ -185,46 +197,10 @@ function TracksSection({ selectedTrackId, onSelectTrack, ready }) {
           <h2 id="tracks-title">What are you preparing for?</h2>
           <p>Explore nine learning tracks for coding interviews, system design, cloud and AI certifications.</p>
         </Reveal>
-        <Reveal className="track-atlas">
+        <div onPointerMove={lightTracks}><Reveal className="track-atlas">
           {tracks.map((track) => <TrackCard key={track.id} track={track} selected={selectedTrackId === track.id} onSelectTrack={onSelectTrack} ready={ready} />)}
-        </Reveal>
+        </Reveal></div>
       </div>
-    </section>
-  );
-}
-
-function AppPreview({ screen, label, alt, children }) {
-  const [phase, setPhase] = useState("still");
-  const ref = useScrollProgress((_, enter) => setPhase(phaseAt(enter, .3)));
-  return (
-    <figure onPointerLeave={turnBack} onPointerMove={turnToPointer} ref={ref}>
-      <a href={`/app-preview/${screen}-ios.png`} aria-label={label}><AppScreen alt={alt} phase={phase} screen={screen} /></a>
-      <figcaption>{children}</figcaption>
-    </figure>
-  );
-}
-
-function AppSection() {
-  const previews = useScrollProgress();
-  return (
-    <section className="app-section section-shell" id="app" aria-labelledby="app-title">
-      <Reveal className="section-intro">
-        <h2 id="app-title">A place to return to your practice.</h2>
-        <p>For people preparing for technical interviews or studying cloud and AI concepts. Choose a topic, work through questions and explanations, and revisit your learning history.</p>
-      </Reveal>
-      <UnansweredFilter />
-      <div className="app-previews" ref={previews}>
-        <AppPreview screen="topics" label="View the topic and practice modes screen at full size" alt="Coding Interview practice screen with an active topic, practice modes and a Premium label on Coding Mock Interview.">
-          <h3>Choose a focus</h3><p>Browse tracks and topics in Practice. Access depends on the topic and mode you select.</p>
-        </AppPreview>
-        <AppPreview screen="practice" label="View the practice screen at full size" alt="Practice question with the correct answer highlighted and its explanation below.">
-          <h3>Understand the reasoning</h3><p>Work through practice questions and read feedback. Use explanations to examine the choices, not just memorise an answer.</p>
-        </AppPreview>
-        <AppPreview screen="today" label="View the Today screen at full size" alt="Today screen for Coding Interview showing ten answers recorded this week on a fictional profile.">
-          <h3>Return to your work</h3><p>The app keeps learning history and a Progress view. This website demo does not save progress or schedule reviews.</p>
-        </AppPreview>
-      </div>
-      <p className="app-preview-note">Actual screens from the iOS development version, using a fictional profile and demonstration practice history. Premium access is enabled locally; no purchase is shown.</p>
     </section>
   );
 }
@@ -247,9 +223,19 @@ function HelpSection() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-inner"><p className="footer-tagline">Practice. Understand. Try again.</p><nav className="footer-explore" aria-label="Page sections"><a href="#product">Overview</a><a href="#method">How it works</a><a href="#tracks">Tracks</a><a href="#help">Help</a></nav></div>
-      <div className="footer-meta"><p>Patternly is an independent learning tool. It is not an official certification provider or a guarantee of exam outcomes.</p><p>Seller: {publicLegal.publicProfile.operator.legalName.en}. Purchases are not available on this site.</p><nav aria-label="Legal and support"><a href={publicLegal.publicLinks.privacyUrl}>Privacy</a><a href={publicLegal.publicLinks.termsUrl}>Terms</a><a href={publicLegal.publicLinks.supportUrl}>Support</a></nav></div>
-      <div className="footer-slabs" aria-hidden="true">{["A", "B", "C", "D"].map((letter) => <span key={letter}>{letter}</span>)}</div>
+      <HeroLight />
+      <div className="footer-closing section-shell">
+        <p className="footer-tagline"><span>Practice. Understand.</span> <span>Try again.</span></p>
+        <a className="button button-light" href="#session">Try a question</a>
+      </div>
+      <div className="footer-base section-shell">
+        <div className="footer-links">
+          <Brand />
+          <nav aria-label="Page sections"><a href="#product">Overview</a><a href="#method">How it works</a><a href="#tracks">Tracks</a><a href="#help">Help</a></nav>
+          <nav aria-label="Legal and support"><a href={publicLegal.publicLinks.privacyUrl}>Privacy</a><a href={publicLegal.publicLinks.termsUrl}>Terms</a><a href={publicLegal.publicLinks.supportUrl}>Support</a></nav>
+        </div>
+        <div className="footer-meta"><p>Patternly is an independent learning tool. It is not an official certification provider or a guarantee of exam outcomes.</p><p>Seller: {publicLegal.publicProfile.operator.legalName.en}. Purchases are not available on this site.</p></div>
+      </div>
     </footer>
   );
 }
@@ -282,7 +268,7 @@ export function PublicPage() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header />
-      <main id="main-content" tabIndex={-1}><Hero selectedTrack={selectedTrack} question={selectedQuestion} titleRef={questionTitleRef} onSelectTrack={selectTrack} ready={ready} /><MethodSection /><AppSection /><TracksSection ready={ready} selectedTrackId={selectedTrackId} onSelectTrack={selectTrack} /><HelpSection /></main>
+      <main id="main-content" tabIndex={-1}><Hero selectedTrack={selectedTrack} question={selectedQuestion} titleRef={questionTitleRef} onSelectTrack={selectTrack} ready={ready} /><MethodSection /><TracksSection ready={ready} selectedTrackId={selectedTrackId} onSelectTrack={selectTrack} /><HelpSection /></main>
       <Footer />
     </>
   );
