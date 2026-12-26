@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "../styles.css";
+import { countPageView } from "./webAnalytics.js";
 import { PublicLegalPage } from "./pages/PublicLegalPage";
 import { publicLegalRoute } from "./publicLegalLocales.js";
 
@@ -13,3 +14,4 @@ const content = (<StrictMode><PublicLegalPage document={route.document} initialL
 
 if (root.hasChildNodes()) hydrateRoot(root, content);
 else createRoot(root).render(content);
+countPageView();

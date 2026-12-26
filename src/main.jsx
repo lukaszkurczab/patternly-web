@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "../styles.css";
+import { countPageView } from "./webAnalytics.js";
 import { PublicPage } from "./pages/PublicPage";
 import { PublicTrackPage } from "./pages/PublicTrackPage";
 import { publicTrackPages } from "./publicTrackPages.js";
@@ -19,3 +20,4 @@ const content = (
 
 if (root.hasChildNodes()) hydrateRoot(root, content);
 else createRoot(root).render(content);
+countPageView();

@@ -21,6 +21,7 @@
     "test:admin-behavior": "node scripts/admin-behavior.test.mjs",
     "test:admin-config": "node --test scripts/admin-config.test.mjs",
     "test:account-deletion": "node --test scripts/account-deletion.browser.test.mjs",
+    "test:web-analytics": "node --test scripts/web-analytics.test.mjs",
     "test:admin-local": "node scripts/admin-local-smoke.mjs",
     "test:public-site:browser": "node --test --test-concurrency=1 scripts/public-site.browser.test.mjs scripts/demo-site.browser.test.mjs",
     "test:seo-content:browser": "node --test scripts/seo-content.browser.test.mjs",
