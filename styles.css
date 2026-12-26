@@ -287,16 +287,20 @@ h2 { font-size: clamp(2.125rem, 4.6vw, 4rem); line-height: 1.04; margin-bottom: 
 .track-card summary { border-radius: 10px; color: var(--text-secondary); cursor: pointer; font-size: 17px; font-weight: 500; line-height: 24px; list-style: none; padding: 10px 14px; }
 .track-card summary::-webkit-details-marker { display: none; }
 .track-card[open] > summary { background: #ffffff1f; box-shadow: inset 0 1px 0 #ffffff1f; color: var(--text); font-weight: 600; }
-.track-panel { border-left: 1px solid #ffffff1c; display: flex; flex-direction: column; inset: 0 0 0 340px; position: absolute; }
+.track-panel { border-left: 1px solid #ffffff1c; column-gap: 32px; display: grid; grid-template: auto 1fr auto auto / minmax(0, 1fr) 216px; inset: 0 0 0 340px; overflow: hidden; padding: 32px 40px 28px; position: absolute; }
+.track-panel > * { grid-column: 1 / -1; }
 .track-card:not([open]) .track-panel { display: none; }
-.track-card .track-stage { flex: 1 1 0; min-height: 0; overflow: hidden; padding: 32px 40px 8px; }
-.track-card .track-stage::before { background: radial-gradient(closest-side, var(--hue), transparent); content: ""; inset: -40% 0 0; opacity: .6; position: absolute; z-index: -1; }
-.track-copy { padding: 16px 40px 36px; }
-.track-card h4 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 650; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 10px; }
+.track-card .track-stage { grid-area: 1 / 2; }
+.track-card .track-stage::before { background: radial-gradient(closest-side, var(--hue), transparent); content: ""; inset: -90% -60%; opacity: .5; position: absolute; z-index: -1; }
+.track-head { align-self: center; grid-area: 1 / 1; }
+.track-topics { align-content: start; display: grid; gap: 24px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 32px 0 24px; }
+.track-topics strong { display: block; font-size: 17px; font-weight: 600; line-height: 24px; }
+.track-topics span { color: var(--text-secondary); display: block; font-size: 16px; line-height: 24px; margin-top: 4px; }
+.track-card h4 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.2vw, 1.75rem); font-weight: 650; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 10px; text-wrap: balance; }
 .track-card p { color: var(--text-secondary); font-size: 18px; line-height: 1.5; margin: 0; max-width: 56ch; }
-.track-card .track-legal-note { color: var(--text-muted); font-size: 14px; margin-top: 16px; }
-.track-art { display: block; height: auto; max-height: 220px; width: 100%; }
-.track-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 22px; }
+.track-card .track-legal-note { color: var(--text-muted); font-size: 14px; margin-top: 14px; max-width: none; }
+.track-art { display: block; height: auto; width: 100%; }
+.track-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .track-guide-link { color: var(--text); font-weight: 600; padding: 10px 0; text-decoration-color: #ffffff59; }
 .track-demo-button { background: #eef1f6; border: 0; border-radius: 11px; color: #0a0c12; cursor: pointer; font-weight: 600; min-height: 44px; padding: 6px 18px; transition: background-color .2s var(--ease); }
 .track-demo-button:disabled { cursor: not-allowed; }
@@ -315,23 +319,27 @@ h2 { font-size: clamp(2.125rem, 4.6vw, 4rem); line-height: 1.04; margin-bottom: 
 .art-dash { stroke: var(--art-line); stroke-dasharray: 5 6; stroke-width: 2; }
 .art-knob { fill: #fff; }
 .art-draw { stroke-dasharray: 1; }
-.is-visible .art-draw { animation: draw 2.4s var(--ease) .2s 1 backwards; }
-.is-visible .art-window { animation: art-window 4.6s var(--ease) 1; }
-.is-visible .art-pointer-l { animation: art-left 4.6s var(--ease) 1; }
-.is-visible .art-pointer-r { animation: art-right 4.6s var(--ease) 1; }
+/* Every drawing assembles itself first (art-cell, art-draw), then acts out its idea; all done within five seconds */
+.is-visible .art-cell { animation: art-in .6s var(--ease) calc(var(--n) * .07s) backwards; }
+.is-visible .art-draw { animation: draw 1.4s var(--ease) .15s backwards; }
+.is-visible .art-window { animation: art-window 3.8s var(--ease) .7s backwards; }
+.is-visible .art-pointer-l { animation: art-left 3.8s var(--ease) .7s backwards; }
+.is-visible .art-pointer-r { animation: art-right 3.8s var(--ease) .7s backwards; }
 .art-packet { opacity: 0; }
-.is-visible .art-packet { animation: art-packet 2.4s var(--ease) calc(var(--n) * .28s) 2; }
-.is-visible .art-service { animation: art-pop 2.4s var(--ease) calc(.5s + var(--n) * .28s) 2; }
-.is-visible .art-class { animation: art-drop 3.6s var(--ease) calc(.5s + var(--n) * .16s) 1 backwards; }
-.is-visible .art-load { animation: art-load 3.6s var(--ease) calc(.2s + var(--n) * .22s) 1 backwards; transform-origin: left; }
-.is-visible .art-instance { animation: art-grow 3.8s var(--ease) calc(var(--n) * .2s) 1 backwards; transform-origin: bottom; }
-.is-visible .art-zone-down .art-zone-node { animation: art-fail 4.6s linear 1; }
-.is-visible .art-replica { animation: art-flash 4.6s linear 1; }
-.is-visible .art-switch-on { animation: art-on 3.6s var(--ease) calc(var(--n) * .28s) 1 backwards; }
-.is-visible .art-knob { animation: art-knob 3.6s var(--ease) calc(var(--n) * .28s) 1 backwards; }
-.is-visible .art-point { animation: art-grow 3.6s var(--ease) calc(var(--n) * .12s) 1 backwards; }
-.is-visible .art-orbit { animation: art-orbit 4.4s linear 1; transform-box: view-box; transform-origin: 160px 100px; }
-.is-visible .art-station { animation: art-pop 4.4s var(--ease) calc(var(--n) * 1.1s) 1; }
+.is-visible .art-packet { animation: art-packet 1.6s var(--ease) calc(.9s + var(--n) * .2s) 2; }
+.is-visible .art-service { animation: art-pop 1.6s var(--ease) calc(1.3s + var(--n) * .2s) 2; }
+.is-visible .art-class { animation: art-drop 2.6s var(--ease) calc(.4s + var(--n) * .18s) backwards; }
+.is-visible .art-abstract { animation: art-in .6s var(--ease) backwards; }
+.is-visible .art-load { animation: art-load 2.8s var(--ease) calc(.2s + var(--n) * .22s) backwards; transform-origin: left; }
+.is-visible .art-instance { animation: art-grow 3s var(--ease) calc(var(--n) * .24s) backwards; transform-origin: bottom; }
+.is-visible .art-zone-down .art-zone-node { animation: art-fail 3.6s linear 1s; }
+.is-visible .art-replica { animation: art-flash 3.6s linear 1s; }
+.is-visible .art-switch-on { animation: art-on 2.6s var(--ease) calc(.6s + var(--n) * .34s) backwards; }
+.is-visible .art-knob { animation: art-knob 2.6s var(--ease) calc(.6s + var(--n) * .34s) backwards; }
+.is-visible .art-point { animation: art-grow 2.6s var(--ease) calc(var(--n) * .14s) backwards; }
+.is-visible .art-orbit { animation: art-orbit 3.6s linear .8s; transform-box: view-box; transform-origin: 160px 100px; }
+.is-visible .art-station { animation: art-pop 3.6s var(--ease) calc(.8s + var(--n) * .9s); }
+@keyframes art-in { from { opacity: 0; transform: translateY(16px) scale(.86); } }
 @keyframes art-window { 0%, 8% { transform: translateX(-78px) scaleX(.49); } 28%, 38% { transform: translateX(-39px) scaleX(.98); } 58%, 68% { transform: translateX(39px) scaleX(.74); } 90%, 100% { transform: none; } }
 @keyframes art-left { 0%, 38% { transform: translateX(-39px); } 58%, 68% { transform: translateX(58px); } 90%, 100% { transform: none; } }
 @keyframes art-right { 0%, 8% { transform: translateX(-117px); } 28%, 38% { transform: translateX(-39px); } 58%, 68% { transform: translateX(39px); } 90%, 100% { transform: none; } }
@@ -451,9 +459,7 @@ h2 { font-size: clamp(2.125rem, 4.6vw, 4rem); line-height: 1.04; margin-bottom: 
   .track-atlas { max-width: 620px; padding: 8px 8px 12px; }
   .track-field { width: auto; }
   .track-card summary { padding-block: 12px; }
-  .track-panel { border: 0; display: block; position: static; }
-  .track-card .track-stage { padding: 28px 40px 8px; }
-  .track-copy { padding: 12px 14px 28px; }
+  .track-panel { border: 0; padding: 20px 14px 28px; position: static; }
   .help-section > .section-shell { grid-template-columns: minmax(0, 1fr); }
   .help-section h2 { position: static; }
   .track-guide .article-hero { grid-template-columns: minmax(0, 1fr); padding-top: 64px; }
@@ -479,8 +485,8 @@ h2 { font-size: clamp(2.125rem, 4.6vw, 4rem); line-height: 1.04; margin-bottom: 
   .practice-actions .button { width: 100%; }
   .tracks-section { padding: 112px 0 40px; }
   [id="tracks"] { scroll-margin-top: 0; }
-  .track-card .track-stage { padding: 24px 16px 8px; }
-  .track-copy { padding: 12px 14px 22px; }
+  .track-panel { column-gap: 16px; grid-template-columns: minmax(0, 1fr) 112px; }
+  .track-topics { gap: 18px; grid-template-columns: minmax(0, 1fr); }
   .help-section { padding: 80px 0 72px; }
   .help-questions summary { padding-inline: 18px 14px; }
   .help-questions p { padding-inline: 18px; }

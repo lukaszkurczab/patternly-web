@@ -22,7 +22,7 @@ const tracks = [
   { id: "aws-certified-solutions-architect-associate", short: "AWS Solutions Architect", field: "cloud", name: "AWS Certified Solutions Architect - Associate", focus: "Choose AWS services for real-world needs.", legalNote: "Independent study content. Not affiliated with or endorsed by Amazon Web Services.", demoLabel: "AWS certification", demoAction: "Try an AWS question", demoNote: "This AWS certification example uses one Free practice question. It does not save your progress or schedule reviews." },
   { id: "microsoft-azure-administrator-associate-az-104", short: "Azure Administrator AZ-104", field: "cloud", name: "Microsoft Azure Administrator Associate AZ-104", focus: "Practice setting up and troubleshooting Azure.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
   { id: "microsoft-azure-ai-fundamentals-ai-901", short: "Azure AI Fundamentals AI-901", field: "ai", name: "Microsoft Azure AI Fundamentals AI-901", focus: "Learn AI concepts and when to use Azure AI services.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
-  { id: "claude-certified-architect-professional-certification", short: "Claude Certified Architect", field: "ai", name: "Claude Certified Architect – Professional", focus: "Independent practice for designing and operating production Claude systems, from solution architecture and evaluation to governance and delivery.", legalNote: "Independent study content. Not affiliated with or endorsed by Anthropic." },
+  { id: "claude-certified-architect-professional-certification", short: "Claude Certified Architect", field: "ai", name: "Claude Certified Architect – Professional", focus: "Design and operate production Claude systems.", legalNote: "Independent study content. Not affiliated with or endorsed by Anthropic." },
 ];
 const trackFields = [["interview", "Interviews"], ["cloud", "Cloud certifications"], ["ai", "AI certifications"]];
 const demosByTrackId = new Map(demoCatalog.demos.map((demo) => [demo.provenance.trackId, demo]));
@@ -168,26 +168,93 @@ function MethodSection() {
 }
 
 // Beside the list one track always stays open; stacked on small screens it may be folded away.
+// Four topics per track, named as in the app (patternly/src/domain/tracks/trackTopicNames.ts).
+const trackTopics = {
+  "coding-interview-dsa-problem-solving": [
+    ["Complexity and constraints", "Input size, time and space cost, and what they rule out."],
+    ["Two pointers and sliding window", "Scanning arrays and strings without repeated work."],
+    ["Tree and graph traversal", "Choosing a search order and tracking visited nodes."],
+    ["Dynamic programming", "States, transitions, and reusing earlier answers."],
+  ],
+  "backend-system-design-interview": [
+    ["Requirements and capacity", "Scope, quality targets, load estimates, and a first split of the system."],
+    ["Data models and storage", "Choosing a data store, indexing, and transaction boundaries."],
+    ["Caching and read scaling", "Caches, read replicas, search indexes, and content delivery."],
+    ["Reliability and disaster recovery", "Fault isolation, resilience patterns, and recovery planning."],
+  ],
+  "object-oriented-design-interview": [
+    ["Requirements and domain model", "Use cases, domain vocabulary, and what the model covers."],
+    ["Objects and responsibilities", "Encapsulation and the invariants each object protects."],
+    ["Interfaces and polymorphism", "Substitutable implementations and designing for extension."],
+    ["Behavior, state, and events", "State changes, commands, events, and multi-step workflows."],
+  ],
+  "frontend-system-design-interview": [
+    ["Requirements and decomposition", "User journeys, constraints, and splitting the frontend into parts."],
+    ["Components and state ownership", "Component architecture, design systems, and where state lives."],
+    ["Data fetching and client caching", "API integration, client caches, and keeping data consistent."],
+    ["Performance and Web Vitals", "Responsiveness, resource loading, and Core Web Vitals."],
+  ],
+  "google-cloud-associate-cloud-engineer": [
+    ["Organizations, projects, and policies", "Resource hierarchy, Organization Policy, services, and quotas."],
+    ["Choosing a compute platform", "Compute Engine, GKE, or Cloud Run, and when GPUs or TPUs fit."],
+    ["VPC design and hybrid connectivity", "Shared VPC, Cloud NAT, Cloud VPN, and Cloud Interconnect."],
+    ["IAM roles and policies", "Predefined and custom roles, and policy inheritance."],
+  ],
+  "aws-certified-solutions-architect-associate": [
+    ["Secure architecture foundations", "Least privilege, guardrails, and encryption across AWS services."],
+    ["High availability and failover", "Fault isolation, failover design, and service quotas."],
+    ["Database performance", "Access patterns, caching, and read replicas."],
+    ["Compute cost optimization", "Purchasing options, Spot Instances, and rightsizing."],
+  ],
+  "microsoft-azure-administrator-associate-az-104": [
+    ["Governance, RBAC, and Azure Policy", "Role assignments, policies, and cost control for Azure resources."],
+    ["Virtual machines and deployment", "Deploying resources and keeping virtual machines resilient."],
+    ["Virtual networks", "Addressing, peering, routing, and DNS."],
+    ["Monitoring, backup, and recovery", "Azure Monitor, Azure Backup, and Azure Site Recovery."],
+  ],
+  "microsoft-azure-ai-fundamentals-ai-901": [
+    ["Responsible AI and model basics", "Responsible AI principles, model foundations, and deployment choices."],
+    ["AI workloads and their limits", "Recognizing AI workload types and what each can and cannot do."],
+    ["Generative AI apps in Foundry", "Apps, agents, prompts, and client interaction in Microsoft Foundry."],
+    ["Vision and image generation", "Computer vision, image generation, and Content Understanding."],
+  ],
+  "claude-certified-architect-professional-certification": [
+    ["Solution design and architecture", "Turn business constraints into defensible Claude solution architectures."],
+    ["Integration", "Connect Claude safely to enterprise tools, data, and retrieval systems."],
+    ["Evaluation, testing, and optimization", "Evaluate behavior, diagnose failures, and optimize the solution."],
+    ["Governance, safety, and risk", "Apply governance, safety controls, and risk management across the solution."],
+  ],
+};
+
 const keepOpenBesideList = (event) => {
   if (event.currentTarget.parentElement.open && window.matchMedia("(min-width: 961px)").matches) event.preventDefault();
 };
 
+// Tracks without their own sample open the closest one.
+const sampleByField = { interview: tracks[0].id, cloud: "aws-certified-solutions-architect-associate", ai: "aws-certified-solutions-architect-associate" };
+
 function TrackCard({ track, selected, onSelectTrack, ready }) {
   const guide = publicTrackPages.find((page) => page.trackId === track.id);
+  const demo = demosByTrackId.has(track.id);
+  // A new key draws the art afresh, so it plays every time the track opens.
+  const [openings, setOpenings] = useState(0);
   return (
-    <details className="track-card" data-track-id={track.id} data-field={track.field} name="track" open={track === tracks[0]}>
+    <details className="track-card" data-track-id={track.id} data-field={track.field} name="track" open={track === tracks[0]} onToggle={(event) => { if (event.currentTarget.open) setOpenings((count) => count + 1); }}>
       <summary onClick={keepOpenBesideList}>{track.short}</summary>
       <div className="track-panel" id={track.id}>
-        <div className="track-stage"><TrackArt trackId={track.id} /></div>
-        <div className="track-copy">
+        <div className="track-stage"><TrackArt key={openings} trackId={track.id} /></div>
+        <div className="track-head">
           <h4>{track.name}</h4>
           <p>{track.focus}</p>
-          {guide || demosByTrackId.has(track.id) ? <div className="track-actions">
-            {demosByTrackId.has(track.id) ? <button disabled={!ready} aria-pressed={selected} className="track-demo-button" onClick={() => onSelectTrack(track.id)} type="button">{track.demoAction}</button> : null}
-            {guide ? <a className="track-guide-link" href={guide.path}>Read the practice guide</a> : null}
-          </div> : null}
-          {track.legalNote ? <p className="track-legal-note">{track.legalNote}</p> : null}
         </div>
+        <ul className="track-topics">
+          {trackTopics[track.id].map(([title, detail]) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}
+        </ul>
+        <div className="track-actions">
+          <button disabled={!ready} aria-pressed={demo ? selected : undefined} className="track-demo-button" onClick={() => onSelectTrack(demo ? track.id : sampleByField[track.field])} type="button">{track.demoAction ?? "See how a question works"}</button>
+          {guide ? <a className="track-guide-link" href={guide.path}>Read the practice guide</a> : null}
+        </div>
+        <p className="track-legal-note">{track.legalNote ?? "Independent study content for interview practice."}</p>
       </div>
     </details>
   );

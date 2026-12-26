@@ -1,12 +1,12 @@
-// One small diagram per track. Every drawing is complete at rest; styles.css plays it once when its
-// track is opened.
+// One small diagram per track. Every drawing is complete at rest; styles.css plays it each
+// time its track is opened.
 const range = (count) => Array.from({ length: count }, (_, index) => index);
 
 const drawings = {
   // Two pointers closing a window over an array.
   "coding-interview-dsa-problem-solving": <>
     <rect className="art-window art-soft" x="82" y="64" width="156" height="56" rx="8" />
-    {[2, 7, 1, 8, 3, 5, 9, 4].map((value, index) => <g key={index}>
+    {[2, 7, 1, 8, 3, 5, 9, 4].map((value, index) => <g className="art-cell" style={{ "--n": index }} key={index}>
       <rect className="art-line" x={8 + index * 39} y="72" width="31" height="40" rx="5" />
       <text x={23.5 + index * 39} y="98" textAnchor="middle">{value}</text>
     </g>)}
@@ -15,10 +15,10 @@ const drawings = {
   </>,
   // Requests spread over services, then settle in storage.
   "backend-system-design-interview": <>
-    <path className="art-line" d="M62 100h44M106 100V40h36M106 100h36M106 100v60h36M206 40h36v60M206 100h36M206 160h36v-60M242 100h14" />
-    <rect className="art-fill" x="14" y="80" width="48" height="40" rx="8" />
-    {range(3).map((index) => <rect className="art-fill art-service" style={{ "--n": index }} key={index} x="142" y={22 + index * 60} width="64" height="36" rx="8" />)}
-    <path className="art-fill" d="M256 78c0-14 50-14 50 0v44c0 14-50 14-50 0z" /><path className="art-line" d="M256 78c0 14 50 14 50 0" />
+    {["M62 100h44V40h36", "M106 100h36", "M106 100v60h36", "M206 40h36v60", "M206 100h50", "M206 160h36v-60"].map((d) => <path className="art-line art-draw" pathLength="1" d={d} key={d} />)}
+    <rect className="art-fill art-cell" style={{ "--n": 0 }} x="14" y="80" width="48" height="40" rx="8" />
+    {range(3).map((index) => <g className="art-cell" style={{ "--n": index + 2 }} key={index}><rect className="art-fill art-service" style={{ "--n": index }} x="142" y={22 + index * 60} width="64" height="36" rx="8" /></g>)}
+    <g className="art-cell" style={{ "--n": 6 }}><path className="art-fill" d="M256 78c0-14 50-14 50 0v44c0 14-50 14-50 0z" /><path className="art-line" d="M256 78c0 14 50 14 50 0" /></g>
     {range(3).map((index) => <circle className="art-accent art-packet" style={{ "--n": index, "--dy": `${(index - 1) * 60}px` }} key={index} cx="62" cy="100" r="6" />)}
   </>,
   // An abstract type and the classes that fulfil it.
@@ -43,8 +43,8 @@ const drawings = {
   </>,
   // Three zones; one goes dark and the others carry on.
   "aws-certified-solutions-architect-associate": <>
-    <path className="art-line" d="M160 34v14M56 66V48h208v18M160 48v18" /><rect className="art-accent" x="136" y="10" width="48" height="24" rx="7" />
-    {range(3).map((index) => <g className={index === 1 ? "art-zone art-zone-down" : "art-zone"} key={index}>
+    {["M160 34v32", "M160 48H56v18", "M160 48h104v18"].map((d) => <path className="art-line art-draw" pathLength="1" d={d} key={d} />)}<rect className="art-accent art-cell" style={{ "--n": 0 }} x="136" y="10" width="48" height="24" rx="7" />
+    {range(3).map((index) => <g className={index === 1 ? "art-cell art-zone-down" : "art-cell"} style={{ "--n": 2 + index * 2 }} key={index}>
       <rect className="art-soft art-dash" x={14 + index * 104} y="66" width="84" height="120" rx="10" />
       <rect className="art-fill art-zone-node" x={30 + index * 104} y="82" width="52" height="34" rx="7" />
       <path className="art-fill art-zone-node" d={`M${32 + index * 104} 136c0-9 48-9 48 0v28c0 9-48 9-48 0z`} />
@@ -52,7 +52,7 @@ const drawings = {
     <path className="art-line art-replica" d="M80 150h56M184 150h56" />
   </>,
   // Switches being set, one policy after another.
-  "microsoft-azure-administrator-associate-az-104": range(4).map((index) => <g key={index}>
+  "microsoft-azure-administrator-associate-az-104": range(4).map((index) => <g className="art-cell" style={{ "--n": index * 2 }} key={index}>
     <rect className="art-soft" x="30" y={16 + index * 44} width="260" height="34" rx="9" />
     <path className="art-line" d={`M46 ${33 + index * 44}h${[92, 128, 74, 110][index]}`} />
     <rect className="art-fill" x="234" y={23 + index * 44} width="42" height="20" rx="10" />
@@ -67,11 +67,11 @@ const drawings = {
   </>,
   // Design, build, evaluate, release: a loop with a gate.
   "claude-certified-architect-professional-certification": <>
-    <ellipse className="art-line" cx="160" cy="100" rx="112" ry="66" />
+    <ellipse className="art-line art-draw" pathLength="1" cx="160" cy="100" rx="112" ry="66" />
     <g className="art-orbit"><circle className="art-accent" cx="160" cy="34" r="9" /></g>
-    {[[160, 34], [272, 100], [160, 166], [48, 100]].map(([x, y], index) => <g className="art-station" style={{ "--n": index }} key={index}><rect className={index === 2 ? "art-accent" : "art-fill"} x={x - 30} y={y - 19} width="60" height="38" rx="9" /></g>)}
+    {[[160, 34], [272, 100], [160, 166], [48, 100]].map(([x, y], index) => <g className="art-cell" style={{ "--n": index * 2 }} key={index}><rect className={`${index === 2 ? "art-accent" : "art-fill"} art-station`} style={{ "--n": index }} x={x - 30} y={y - 19} width="60" height="38" rx="9" /></g>)}
     <path className="art-ink art-draw" pathLength="1" d="M149 166l8 8 15-16" />
-    <path className="art-line" d="M150 34h20M262 100h20M38 100h20" />
+    {["M150 34h20", "M262 100h20", "M38 100h20"].map((d) => <path className="art-line art-draw" pathLength="1" d={d} key={d} />)}
   </>,
 };
 
