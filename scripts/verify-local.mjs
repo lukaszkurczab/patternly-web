@@ -99,7 +99,7 @@ try {
     assert.ok(html.includes(title.replaceAll("&", "&amp;")), `Public catalog is missing the reviewed track title: ${title}`);
     if (disclaimer) assert.ok(html.includes(disclaimer), `Public catalog is missing the independence note for: ${title}`);
   }
-  assert.equal((html.match(/data-track-icon="sparkle"/gu) || []).length, 1);
+  assert.equal((html.match(/class="track-art"/gu) || []).length, 9);
   assert.equal((html.match(/role="radiogroup"/gu) || []).length, 1);
   assert.match(html, /Seller: &lt;script&gt;alert\(1\)&lt;\/script&gt;/u);
   assert.doesNotMatch(html, /<script>alert/u);
