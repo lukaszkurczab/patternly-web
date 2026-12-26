@@ -23,10 +23,10 @@ export function analyticsOrigin(environment, development) {
   return environment.VITE_PUBLIC_API_ORIGIN;
 }
 
-function send(environment, route, body) {
+function post(path, environment, body) {
   const apiOrigin = analyticsOrigin(environment, environment.DEV === true);
   if (!apiOrigin) return;
-  fetch(`${apiOrigin}/v1/web/analytics/${route}`, {
+  fetch(`${apiOrigin}${path}`, {
     method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
@@ -35,7 +35,7 @@ function send(environment, route, body) {
 
 export function countPageView(environment = import.meta.env || {}) {
   const page = window.location.pathname.replace(/\.html$/u, "").replace(/(.)\/$/u, "$1");
-  send(environment, "page-views", { page, channel: visitChannel(document.referrer, window.location.origin) });
+  post("/v1/web/analytics/page-views", environment, { page, channel: visitChannel(document.referrer, window.location.origin) });
 }
 
 let demoAnswerCounted = false;
@@ -43,5 +43,5 @@ let demoAnswerCounted = false;
 export function countDemoAnswer(environment = import.meta.env || {}) {
   if (demoAnswerCounted) return;
   demoAnswerCounted = true;
-  send(environment, "demo-answers", {});
+  post("/v1/web/analytics/demo-answers", environment, {});
 }
