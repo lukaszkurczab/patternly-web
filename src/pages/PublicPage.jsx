@@ -1,6 +1,7 @@
 import { useClientReady } from "../hooks/useClientReady";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppAvailability } from "../components/AppAvailability";
+import { AppScreen, UnansweredFilter } from "../components/AppScreen";
 import { Brand } from "../components/Brand";
 import { HeroLight } from "../components/HeroLight";
 import { InteractiveQuestion } from "../components/InteractiveQuestion";
@@ -116,12 +117,30 @@ const methodSteps = [
   { title: "Try again.", text: "Return to the question with a clearer understanding." },
 ];
 
+const phaseAt = (enter, start) => enter >= start ? "playing" : enter > 0 ? "waiting" : "still";
+
+// The phones turn a little towards a mouse pointer.
+function turnToPointer(event) {
+  if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--turn-y", `${(((event.clientX - box.left) / box.width - .5) * 22).toFixed(1)}deg`);
+  event.currentTarget.style.setProperty("--turn-x", `${(((event.clientY - box.top) / box.height - .5) * -12).toFixed(1)}deg`);
+}
+function turnBack(event) {
+  event.currentTarget.style.removeProperty("--turn-y");
+  event.currentTarget.style.removeProperty("--turn-x");
+}
+
 function MethodSection() {
   const [step, setStep] = useState(0);
-  const ref = useScrollProgress((through) => setStep(Math.min(2, Math.floor(through * 3))));
+  const [phase, setPhase] = useState("still");
+  const ref = useScrollProgress((through, enter) => {
+    setStep(Math.min(2, Math.floor(through * 3)));
+    setPhase(phaseAt(enter, .75));
+  });
   return (
     <section className="method" id="method" aria-labelledby="method-title" data-step={step} ref={ref}>
-      <div className="method-stage">
+      <div className="method-stage" onPointerLeave={turnBack} onPointerMove={turnToPointer}>
         <div className="method-inner">
           <h2 id="method-title">Learn from the answer.</h2>
           <div className="method-steps">
@@ -129,7 +148,8 @@ function MethodSection() {
           </div>
           <div className="method-model" aria-hidden="true">
             <div className="method-phone">
-              {["practice", "today"].map((screen) => <img key={screen} data-screen={screen} src={`/app-preview/${screen}-ios.png`} alt="" width="1206" height="2622" loading="lazy" decoding="async" />)}
+              <AppScreen phase={phase} screen="practice" />
+              <AppScreen phase={phase === "playing" && step < 2 ? "waiting" : phase} screen="today" />
             </div>
           </div>
         </div>
@@ -173,6 +193,17 @@ function TracksSection({ selectedTrackId, onSelectTrack, ready }) {
   );
 }
 
+function AppPreview({ screen, label, alt, children }) {
+  const [phase, setPhase] = useState("still");
+  const ref = useScrollProgress((_, enter) => setPhase(phaseAt(enter, .3)));
+  return (
+    <figure onPointerLeave={turnBack} onPointerMove={turnToPointer} ref={ref}>
+      <a href={`/app-preview/${screen}-ios.png`} aria-label={label}><AppScreen alt={alt} phase={phase} screen={screen} /></a>
+      <figcaption>{children}</figcaption>
+    </figure>
+  );
+}
+
 function AppSection() {
   const previews = useScrollProgress();
   return (
@@ -181,25 +212,17 @@ function AppSection() {
         <h2 id="app-title">A place to return to your practice.</h2>
         <p>For people preparing for technical interviews or studying cloud and AI concepts. Choose a topic, work through questions and explanations, and revisit your learning history.</p>
       </Reveal>
+      <UnansweredFilter />
       <div className="app-previews" ref={previews}>
-        <figure>
-          <a href="/app-preview/topics-ios.png" aria-label="View the topic and practice modes screen at full size">
-            <img src="/app-preview/topics-ios.png" alt="Coding Interview practice screen with an active topic, practice modes and a Premium label on Coding Mock Interview." width="1206" height="2622" loading="lazy" decoding="async" />
-          </a>
-          <figcaption><h3>Choose a focus</h3><p>Browse tracks and topics in Practice. Access depends on the topic and mode you select.</p></figcaption>
-        </figure>
-        <figure>
-          <a href="/app-preview/practice-ios.png" aria-label="View the practice screen at full size">
-            <img src="/app-preview/practice-ios.png" alt="Practice question with the correct answer highlighted and its explanation below." width="1206" height="2622" loading="lazy" decoding="async" />
-          </a>
-          <figcaption><h3>Understand the reasoning</h3><p>Work through practice questions and read feedback. Use explanations to examine the choices, not just memorise an answer.</p></figcaption>
-        </figure>
-        <figure>
-          <a href="/app-preview/today-ios.png" aria-label="View the Today screen at full size">
-            <img src="/app-preview/today-ios.png" alt="Today screen for Coding Interview showing ten answers recorded this week on a fictional profile." width="1206" height="2622" loading="lazy" decoding="async" />
-          </a>
-          <figcaption><h3>Return to your work</h3><p>The app keeps learning history and a Progress view. This website demo does not save progress or schedule reviews.</p></figcaption>
-        </figure>
+        <AppPreview screen="topics" label="View the topic and practice modes screen at full size" alt="Coding Interview practice screen with an active topic, practice modes and a Premium label on Coding Mock Interview.">
+          <h3>Choose a focus</h3><p>Browse tracks and topics in Practice. Access depends on the topic and mode you select.</p>
+        </AppPreview>
+        <AppPreview screen="practice" label="View the practice screen at full size" alt="Practice question with the correct answer highlighted and its explanation below.">
+          <h3>Understand the reasoning</h3><p>Work through practice questions and read feedback. Use explanations to examine the choices, not just memorise an answer.</p>
+        </AppPreview>
+        <AppPreview screen="today" label="View the Today screen at full size" alt="Today screen for Coding Interview showing ten answers recorded this week on a fictional profile.">
+          <h3>Return to your work</h3><p>The app keeps learning history and a Progress view. This website demo does not save progress or schedule reviews.</p>
+        </AppPreview>
       </div>
       <p className="app-preview-note">Actual screens from the iOS development version, using a fictional profile and demonstration practice history. Premium access is enabled locally; no purchase is shown.</p>
     </section>

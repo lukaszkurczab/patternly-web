@@ -4,7 +4,7 @@ const clamp = (value) => Math.min(1, Math.max(0, value));
 
 // Writes --enter (the element's top travelling up through the viewport) and reports how far a
 // taller-than-viewport element has been scrolled through. Without JS or with reduced motion the
-// CSS fallback values, which describe the finished state, stay in place.
+// CSS fallback values, which describe the finished state, stay in place and nothing is reported.
 export function useScrollProgress(onThrough) {
   const ref = useRef(null);
   const callback = useRef(onThrough);
@@ -18,8 +18,9 @@ export function useScrollProgress(onThrough) {
       frame = 0;
       if (!motion.matches) { element.style.removeProperty("--enter"); return; }
       const { top, height } = element.getBoundingClientRect();
-      element.style.setProperty("--enter", clamp(1 - top / window.innerHeight).toFixed(4));
-      callback.current?.(clamp(-top / Math.max(1, height - window.innerHeight)));
+      const enter = clamp(1 - top / window.innerHeight);
+      element.style.setProperty("--enter", enter.toFixed(4));
+      callback.current?.(clamp(-top / Math.max(1, height - window.innerHeight)), enter);
     };
     const schedule = () => { frame ||= requestAnimationFrame(update); };
     update();
