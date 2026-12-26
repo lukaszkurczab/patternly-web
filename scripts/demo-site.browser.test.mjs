@@ -60,7 +60,9 @@ test("built public site displays and resets the canonical demo at desktop and na
       await page.setViewportSize({ width, height: 1800 });
       await page.goto(localOrigin);
       await page.locator("#session-title").waitFor();
+      await page.locator('[data-track-id="aws-certified-solutions-architect-associate"] summary').click();
       assert.equal(await page.locator('[data-track-id="aws-certified-solutions-architect-associate"]').getByRole("button", { name: "Try an AWS question", exact: true }).count(), 1, "The existing AWS catalog card must select its own bounded example.");
+      await page.locator('[data-track-id="coding-interview-dsa-problem-solving"] summary').click();
       assert.equal(await page.locator('[data-track-id="coding-interview-dsa-problem-solving"]').getByRole("button", { name: "Try a coding question", exact: true }).count(), 1, "The existing Coding catalog card selects its bounded example.");
       await page.evaluate(() => document.fonts.ready);
       const panel = page.locator("#session");
@@ -189,6 +191,7 @@ test("built public site displays and resets the canonical demo at desktop and na
       await assertDetailsParagraphs(page, codingDemo);
 
       const chooseAws = page.locator('[data-track-id="aws-certified-solutions-architect-associate"] button');
+      await page.locator('[data-track-id="aws-certified-solutions-architect-associate"] summary').click();
       await chooseAws.scrollIntoViewIfNeeded();
       await page.emulateMedia({ reducedMotion: "no-preference" });
       const awsScrollCount = await page.evaluate(() => window.__sessionScrollRequests.length);
@@ -212,6 +215,7 @@ test("built public site displays and resets the canonical demo at desktop and na
       await page.getByRole("button", { name: /See the key idea/u }).click();
       await assertDetailsParagraphs(page, awsDemo);
       await screenshot("aws-details");
+      await page.locator('[data-track-id="coding-interview-dsa-problem-solving"] summary').click();
       await chooseCoding.scrollIntoViewIfNeeded();
       await page.emulateMedia({ reducedMotion: "reduce" });
       const returnScrollCount = await page.evaluate(() => window.__sessionScrollRequests.length);
@@ -301,6 +305,7 @@ test("built public site displays and resets the canonical demo at desktop and na
     assert.equal(await zoomPanel.locator("input:checked").count(), 0);
     assert.equal(await zoomPanel.locator("#session-details").count(), 0);
     const zoomAwsAction = zoomPage.locator('[data-track-id="aws-certified-solutions-architect-associate"] button');
+    await zoomPage.locator('[data-track-id="aws-certified-solutions-architect-associate"] summary').click();
     await zoomAwsAction.scrollIntoViewIfNeeded();
     await zoomAwsAction.click();
     await zoomPage.waitForFunction((expectedPrompt) => document.querySelector("#session-title")?.textContent === expectedPrompt, awsDemo.question.prompt);

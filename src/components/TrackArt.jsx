@@ -1,5 +1,5 @@
 // One small diagram per track. Every drawing is complete at rest; styles.css plays it once when its
-// card scrolls into view and again while the card is hovered.
+// track is opened.
 const range = (count) => Array.from({ length: count }, (_, index) => index);
 
 const drawings = {

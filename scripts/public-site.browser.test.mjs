@@ -114,6 +114,8 @@ test('public pages hydrate, remain readable without JS, and fit responsive width
     await staticPage.goto(base);
     assert.ok(await staticPage.locator('h1').isVisible());
     assert.ok(await staticPage.locator('#tracks h2').isVisible());
+    await staticPage.locator('#tracks summary').last().click();
+    assert.ok(await staticPage.locator('#tracks a[href="/tracks/claude-architecture-practice"]').isVisible(), 'Tracks open without JavaScript');
     await staticPage.locator('#help details').last().locator('summary').click();
     await staticPage.getByRole('link', { name: 'Email the Patternly operator' }).waitFor({ timeout: 2000 });
     assert.ok(await staticPage.locator('#method h2').isVisible());
@@ -187,9 +189,11 @@ test('visible reveal content stays exposed to keyboard and accessibility before 
     await page.waitForFunction(() => document.querySelector('#session input')?.disabled === false);
 
     const reveal = page.locator('#tracks .track-atlas');
-    const accessibleHeading = reveal.getByRole('heading', { name: 'Coding Interview: DSA & Problem Solving' });
+    const accessibleHeading = reveal.getByRole('heading', { name: 'AWS Certified Solutions Architect - Associate' });
     const keyboardButton = page.locator('#tracks [data-track-id="aws-certified-solutions-architect-associate"] .track-demo-button');
+    await page.locator('#tracks [data-track-id="aws-certified-solutions-architect-associate"] summary').press('Enter');
     await keyboardButton.waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#tracks details[open]').count(), 1, 'Choosing a track closes the previous one');
     assert.equal(await keyboardButton.isDisabled(), false);
 
     const inspectReveal = () => reveal.evaluate((element) => ({
@@ -204,7 +208,7 @@ test('visible reveal content stays exposed to keyboard and accessibility before 
     const cdp = await context.newCDPSession(page);
     const headingIsInAxTree = async () => {
       const { nodes } = await cdp.send('Accessibility.getFullAXTree');
-      return nodes.some((node) => node.ignored === false && node.role?.value === 'heading' && node.name?.value === 'Coding Interview: DSA & Problem Solving');
+      return nodes.some((node) => node.ignored === false && node.role?.value === 'heading' && node.name?.value === 'AWS Certified Solutions Architect - Associate');
     };
     assert.equal(await headingIsInAxTree(), true, 'Browser AX tree exposes the visible heading before intersection');
 

@@ -6,25 +6,25 @@ import { Brand } from "../components/Brand";
 import { HeroLight } from "../components/HeroLight";
 import { InteractiveQuestion } from "../components/InteractiveQuestion";
 import { TrackArt } from "../components/TrackArt";
-import { Reveal, useReveal } from "../hooks/useReveal";
+import { Reveal } from "../hooks/useReveal";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import demoCatalog from "../generated/demoQuestions.json";
-import { pointerLight } from "../pointerLight.js";
 import { publicTrackPages } from "../publicTrackPages.js";
 
 const publicLegal = __PATTERNLY_PUBLIC_LEGAL__;
 
 const tracks = [
-  { id: "coding-interview-dsa-problem-solving", name: "Coding Interview: DSA & Problem Solving", focus: "Find an approach to unfamiliar coding problems.", demoLabel: "Coding Interview", demoAction: "Try a coding question", demoNote: "This Coding Interview example uses one Free practice question. It does not save your progress or schedule reviews." },
-  { id: "backend-system-design-interview", name: "Backend System Design Interview", focus: "Design reliable systems and explain your choices." },
-  { id: "object-oriented-design-interview", name: "Object-Oriented Design Interview", focus: "Turn requirements into clear, flexible object designs." },
-  { id: "frontend-system-design-interview", name: "Frontend System Design Interview", focus: "Plan interfaces that stay fast as they grow." },
-  { id: "google-cloud-associate-cloud-engineer", field: "cloud", name: "Google Cloud Associate Cloud Engineer", focus: "Practice running and managing Google Cloud services.", legalNote: "Independent study content. Not affiliated with or endorsed by Google." },
-  { id: "aws-certified-solutions-architect-associate", field: "cloud", name: "AWS Certified Solutions Architect - Associate", focus: "Choose AWS services for real-world needs.", legalNote: "Independent study content. Not affiliated with or endorsed by Amazon Web Services.", demoLabel: "AWS certification", demoAction: "Try an AWS question", demoNote: "This AWS certification example uses one Free practice question. It does not save your progress or schedule reviews." },
-  { id: "microsoft-azure-administrator-associate-az-104", field: "cloud", name: "Microsoft Azure Administrator Associate AZ-104", focus: "Practice setting up and troubleshooting Azure.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
-  { id: "microsoft-azure-ai-fundamentals-ai-901", field: "ai", name: "Microsoft Azure AI Fundamentals AI-901", focus: "Learn AI concepts and when to use Azure AI services.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
-  { id: "claude-certified-architect-professional-certification", field: "ai", name: "Claude Certified Architect – Professional", focus: "Independent practice for designing and operating production Claude systems, from solution architecture and evaluation to governance and delivery.", legalNote: "Independent study content. Not affiliated with or endorsed by Anthropic." },
+  { id: "coding-interview-dsa-problem-solving", field: "interview", short: "Coding", name: "Coding Interview: DSA & Problem Solving", focus: "Find an approach to unfamiliar coding problems.", demoLabel: "Coding Interview", demoAction: "Try a coding question", demoNote: "This Coding Interview example uses one Free practice question. It does not save your progress or schedule reviews." },
+  { id: "backend-system-design-interview", field: "interview", short: "Backend system design", name: "Backend System Design Interview", focus: "Design reliable systems and explain your choices." },
+  { id: "object-oriented-design-interview", field: "interview", short: "Object-oriented design", name: "Object-Oriented Design Interview", focus: "Turn requirements into clear, flexible object designs." },
+  { id: "frontend-system-design-interview", field: "interview", short: "Frontend system design", name: "Frontend System Design Interview", focus: "Plan interfaces that stay fast as they grow." },
+  { id: "google-cloud-associate-cloud-engineer", short: "Google Cloud Engineer", field: "cloud", name: "Google Cloud Associate Cloud Engineer", focus: "Practice running and managing Google Cloud services.", legalNote: "Independent study content. Not affiliated with or endorsed by Google." },
+  { id: "aws-certified-solutions-architect-associate", short: "AWS Solutions Architect", field: "cloud", name: "AWS Certified Solutions Architect - Associate", focus: "Choose AWS services for real-world needs.", legalNote: "Independent study content. Not affiliated with or endorsed by Amazon Web Services.", demoLabel: "AWS certification", demoAction: "Try an AWS question", demoNote: "This AWS certification example uses one Free practice question. It does not save your progress or schedule reviews." },
+  { id: "microsoft-azure-administrator-associate-az-104", short: "Azure Administrator AZ-104", field: "cloud", name: "Microsoft Azure Administrator Associate AZ-104", focus: "Practice setting up and troubleshooting Azure.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
+  { id: "microsoft-azure-ai-fundamentals-ai-901", short: "Azure AI Fundamentals AI-901", field: "ai", name: "Microsoft Azure AI Fundamentals AI-901", focus: "Learn AI concepts and when to use Azure AI services.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
+  { id: "claude-certified-architect-professional-certification", short: "Claude Certified Architect", field: "ai", name: "Claude Certified Architect – Professional", focus: "Independent practice for designing and operating production Claude systems, from solution architecture and evaluation to governance and delivery.", legalNote: "Independent study content. Not affiliated with or endorsed by Anthropic." },
 ];
+const trackFields = [["interview", "Interviews"], ["cloud", "Cloud certifications"], ["ai", "AI certifications"]];
 const demosByTrackId = new Map(demoCatalog.demos.map((demo) => [demo.provenance.trackId, demo]));
 
 function Header() {
@@ -167,27 +167,31 @@ function MethodSection() {
   );
 }
 
+// Beside the list one track always stays open; stacked on small screens it may be folded away.
+const keepOpenBesideList = (event) => {
+  if (event.currentTarget.parentElement.open && window.matchMedia("(min-width: 961px)").matches) event.preventDefault();
+};
+
 function TrackCard({ track, selected, onSelectTrack, ready }) {
-  const ref = useReveal();
   const guide = publicTrackPages.find((page) => page.trackId === track.id);
   return (
-    <article className="track-card" id={track.id} data-track-id={track.id} data-field={track.field} ref={ref}>
-      <div className="track-stage"><TrackArt trackId={track.id} /></div>
-      <div className="track-copy">
-        <h3>{track.name}</h3>
-        <p>{track.focus}</p>
-        {track.legalNote ? <p className="track-legal-note">{track.legalNote}</p> : null}
-        {guide || demosByTrackId.has(track.id) ? <div className="track-actions">
-          {demosByTrackId.has(track.id) ? <button disabled={!ready} aria-pressed={selected} className="track-demo-button" onClick={() => onSelectTrack(track.id)} type="button">{track.demoAction}</button> : null}
-          {guide ? <a className="track-guide-link" href={guide.path}>Read the practice guide</a> : null}
-        </div> : null}
+    <details className="track-card" data-track-id={track.id} data-field={track.field} name="track" open={track === tracks[0]}>
+      <summary onClick={keepOpenBesideList}>{track.short}</summary>
+      <div className="track-panel" id={track.id}>
+        <div className="track-stage"><TrackArt trackId={track.id} /></div>
+        <div className="track-copy">
+          <h4>{track.name}</h4>
+          <p>{track.focus}</p>
+          {guide || demosByTrackId.has(track.id) ? <div className="track-actions">
+            {demosByTrackId.has(track.id) ? <button disabled={!ready} aria-pressed={selected} className="track-demo-button" onClick={() => onSelectTrack(track.id)} type="button">{track.demoAction}</button> : null}
+            {guide ? <a className="track-guide-link" href={guide.path}>Read the practice guide</a> : null}
+          </div> : null}
+          {track.legalNote ? <p className="track-legal-note">{track.legalNote}</p> : null}
+        </div>
       </div>
-      <i className="rim" aria-hidden="true" />
-    </article>
+    </details>
   );
 }
-
-const lightTracks = pointerLight(".track-card");
 
 function TracksSection({ selectedTrackId, onSelectTrack, ready }) {
   return (
@@ -195,11 +199,14 @@ function TracksSection({ selectedTrackId, onSelectTrack, ready }) {
       <div className="section-shell">
         <Reveal className="section-intro">
           <h2 id="tracks-title">What are you preparing for?</h2>
-          <p>Explore nine learning tracks for coding interviews, system design, cloud and AI certifications.</p>
+          <p>Pick your interview or exam to see what you will practice.</p>
         </Reveal>
-        <div onPointerMove={lightTracks}><Reveal className="track-atlas">
-          {tracks.map((track) => <TrackCard key={track.id} track={track} selected={selectedTrackId === track.id} onSelectTrack={onSelectTrack} ready={ready} />)}
-        </Reveal></div>
+        <Reveal className="track-atlas">
+          {trackFields.map(([field, label]) => <div className="track-field" key={field}>
+            <h3>{label}</h3>
+            {tracks.filter((track) => track.field === field).map((track) => <TrackCard key={track.id} track={track} selected={selectedTrackId === track.id} onSelectTrack={onSelectTrack} ready={ready} />)}
+          </div>)}
+        </Reveal>
       </div>
     </section>
   );
