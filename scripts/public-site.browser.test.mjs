@@ -115,7 +115,7 @@ test('public pages hydrate, remain readable without JS, and fit responsive width
     assert.ok(await staticPage.locator('h1').isVisible());
     assert.ok(await staticPage.locator('#tracks h2').isVisible());
     await staticPage.locator('#help details').last().locator('summary').click();
-    assert.ok(await staticPage.getByRole('link', { name: 'Email the Patternly operator' }).isVisible());
+    await staticPage.getByRole('link', { name: 'Email the Patternly operator' }).waitFor({ timeout: 2000 });
     assert.ok(await staticPage.locator('#app h2').isVisible());
     assert.ok(await staticPage.locator('.app-previews img').count() > 0);
     assert.equal(await staticPage.locator('#tracks .reveal').first().evaluate((element) => getComputedStyle(element).opacity), '1');

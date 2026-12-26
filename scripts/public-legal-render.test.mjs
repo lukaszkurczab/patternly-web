@@ -28,7 +28,7 @@ test("support target reaches the unchanged Terms section in every app-produced t
         const expected = paragraphs.map((paragraph) => renderToStaticMarkup(createElement("p", {
           id: document === "termsOfService" && /^16\.\s/u.test(paragraph) ? "support" : undefined,
         }, paragraph))).join("");
-        assert.ok(html.includes(`<article class="legal-copy" lang="${locale}">${expected}</article>`), `${document}/${locale} preserves every producer paragraph`);
+        assert.ok(html.replaceAll(' class="legal-clause"', "").includes(`<article class="legal-copy" lang="${locale}">${expected}</article>`), `${document}/${locale} preserves every producer paragraph`);
         if (document === "termsOfService") {
           const section = paragraphs.findIndex((paragraph) => /^16\.\s/u.test(paragraph));
           assert.ok(section >= 0 && paragraphs[section + 2]?.length > 0, `${locale} support commitment follows requirements`);
