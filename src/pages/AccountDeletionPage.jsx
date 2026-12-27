@@ -16,10 +16,8 @@ export function AccountDeletionPage() {
     <>
       <header className="legal-header"><Brand className="legal-brand" /></header>
       <main className="legal-document" id="main-content">
-        <a className="legal-back" href="/">← Patternly</a>
-        <p className="eyebrow">Account</p>
-        <h1>Delete your Patternly account</h1>
-        <article className="legal-copy" lang="en">
+        <div className="article-hero"><h1>Delete your Patternly account</h1></div>
+        <div className="article-body"><article className="legal-copy" lang="en">
           <p>This page explains how to delete an account created in the Patternly app and what happens to your data. If you use Patternly without an account, your learning records are stored only on your device.</p>
 
           <h2>Delete your account in the app</h2>
@@ -59,7 +57,7 @@ export function AccountDeletionPage() {
           <p>Deleting your account does not cancel a subscription bought through Google Play or the App Store. Cancel it in your store subscription settings.</p>
 
           <p>The <a href={publicLegalPath("privacyPolicy", "en")}>privacy policy</a> describes retention in full.</p>
-        </article>
+        </article></div>
       </main>
       <footer className="legal-footer"><a href={publicLegalPath("privacyPolicy", "en")}>{PUBLIC_LEGAL_TITLES.privacyPolicy.en}</a><a href={publicLegalPath("termsOfService", "en")}>{PUBLIC_LEGAL_TITLES.termsOfService.en}</a></footer>
     </>

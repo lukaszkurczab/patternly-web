@@ -1,9 +1,12 @@
 import { countDemoAnswer } from "../webAnalytics.js";
 import { AppAvailability } from "./AppAvailability";
 import { useClientReady } from "../hooks/useClientReady";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { pointerLight } from "../pointerLight.js";
 
-export function InteractiveQuestion({ demo, trackLabel, progressNote, titleRef }) {
+const moveLight = pointerLight("label");
+
+export function InteractiveQuestion({ demo, trackLabel, progressNote, signal, titleRef }) {
   const ready = useClientReady();
   const question = demo.question;
   const options = question.interaction.options;
@@ -23,45 +26,50 @@ export function InteractiveQuestion({ demo, trackLabel, progressNote, titleRef }
     setDetailsOpen(false);
   };
 
+  // The light behind the page follows the chosen answer and its result.
+  const selectedIndex = options.findIndex((option) => option.optionId === selected);
+  useEffect(() => { if (signal) signal.current = { index: selectedIndex, state }; }, [selectedIndex, signal, state]);
+
   return (
     <section className="practice-panel" id="session" aria-labelledby="session-title" data-state={state}>
       <div className="practice-topbar"><span>{trackLabel}</span><span>No timer</span></div>
+      <div className="practice-body">
       <div className="practice-question">
-        <p className="question-label">Practice question</p>
         <h2 id="session-title" ref={titleRef} tabIndex={-1}>{question.prompt}</h2>
       </div>
       <noscript><p className="practice-note">Enable JavaScript to answer this practice question.</p></noscript>
-      <div className="practice-options" role="radiogroup" aria-labelledby="session-title">
+      <div className="practice-options" role="radiogroup" aria-labelledby="session-title" data-answered={submitted || undefined} data-chosen={selected !== null || undefined} onPointerMove={moveLight}>
         {options.map((option, index) => {
           const inputId = `session-answer-${option.optionId}`;
           const isSelected = selected === option.optionId;
           return (
-            <div className="practice-option" key={option.optionId} data-state={isSelected ? "selected" : undefined}>
+            <div className="practice-option" key={option.optionId} data-state={isSelected ? "selected" : undefined} data-result={submitted && isSelected ? (isCorrect ? "correct" : "wrong") : undefined} style={{ "--n": index }}>
               <input disabled={!ready} checked={isSelected} className="choice-input" id={inputId} name="session-answer" onChange={() => { setSelected(option.optionId); setSubmitted(false); setDetailsOpen(false); }} type="radio" value={option.optionId} />
-              <label htmlFor={inputId}><span>{String.fromCharCode(65 + index)}</span><strong>{option.text}</strong></label>
+              <label htmlFor={inputId}><span>{String.fromCharCode(65 + index)}</span><strong>{option.text}</strong><i aria-hidden="true" />{submitted && isSelected ? <svg className="practice-mark" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d={isCorrect ? "M7 17l6 6L25 9" : "M9 9l14 14M23 9L9 23"} /></svg> : null}</label>
             </div>
           );
         })}
       </div>
-      {submitted && <div className="practice-feedback" aria-live="polite">
+      {submitted ? <div className="practice-feedback" aria-live="polite">
         <p className="question-label">Reason</p>
         <p>{feedbackMessage}</p>
         <button className="details-button" type="button" aria-controls={detailsOpen ? "session-details" : undefined} aria-expanded={detailsOpen} onClick={() => setDetailsOpen((open) => !open)}>
-          See the key idea <span aria-hidden="true">{detailsOpen ? "－" : "＋"}</span>
+          See the key idea <span aria-hidden="true">{detailsOpen ? "−" : "+"}</span>
         </button>
         {detailsOpen && <div className="details-copy" id="session-details">{demo.detailsParagraphs.map((paragraph, index) => <p key={`${question.questionId}:detail:${index}`}>{paragraph}</p>)}</div>}
-      </div>}
+      </div> : <p className="practice-empty">Choose an answer to see the reason behind it.</p>}
+      </div>
       <div className="practice-actions">
         <button className="button button-primary" disabled={!ready || (!submitted && selected === null)} type="button" onClick={() => {
           if (submitted) reset();
           else { setSubmitted(true); setDetailsOpen(false); countDemoAnswer(); }
         }}>
-          {submitted ? <>Try again <span aria-hidden="true">↺</span></> : "Check answer"}
+          {submitted ? "Try again" : "Check answer"}
         </button>
-        {submitted && <span className="practice-status" aria-live="polite">{isCorrect ? "Correct — well done" : "Not quite — take another look"}</span>}
+        {submitted && <span className="practice-status" aria-live="polite">{isCorrect ? "Correct, well done" : "Not quite, take another look"}</span>}
+        <p className="practice-note">{progressNote}</p>
       </div>
       {submitted && <AppAvailability className="practice-note" />}
-      <p className="practice-note">{progressNote}</p>
     </section>
   );
 }

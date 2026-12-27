@@ -20,19 +20,20 @@ function Document({ title, document, version, locale, onLocaleChange, ready }) {
         </select>
       </header>
       <main className="legal-document" id="main-content">
-        <a className="legal-back" href="/">← Patternly</a>
-        <p className="eyebrow">Legal information</p>
+        <div className="article-hero">
         <h1>{title}</h1>
         <p className="legal-version">Document version: {version}</p>
         <nav className="legal-language-links" aria-label="Document languages">
           {availableLocales.map((language) => <a key={language} href={publicLegalPath(document, language)} lang={language} aria-current={language === locale ? "page" : undefined}>{PUBLIC_LEGAL_LOCALE_LABELS[language]}</a>)}
         </nav>
-        <article className="legal-copy" lang={locale}>
+        </div>
+        <div className="article-body"><article className="legal-copy" lang={locale}>
           {paragraphs.map((paragraph, index) => <p
             key={`${index}-${paragraph.slice(0, 24)}`}
+            className={/^\d+\.\s[^\n]{1,110}$/u.test(paragraph) && !/[.:;]$/u.test(paragraph) ? "legal-clause" : undefined}
             id={document === "termsOfService" && /^16\.\s/u.test(paragraph) ? "support" : undefined}
           >{paragraph}</p>)}
-        </article>
+        </article></div>
       </main>
       <footer className="legal-footer"><a href={publicLegalPath("privacyPolicy", locale)}>{PUBLIC_LEGAL_TITLES.privacyPolicy[locale]}</a><a href={publicLegalPath("termsOfService", locale)}>{PUBLIC_LEGAL_TITLES.termsOfService[locale]}</a><a href={`${publicLegalPath("termsOfService", locale)}#support`}>Support</a></footer>
     </>

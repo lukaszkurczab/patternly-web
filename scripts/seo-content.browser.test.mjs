@@ -9,10 +9,11 @@ import { createServer, preview } from 'vite';
 import { chromium } from 'playwright';
 import { createAppProducedPublicLegalTestArtifact } from './publicLegalTestArtifact.mjs';
 import { publicPages } from '../src/publicPages.js';
+import { publicTrackPages } from '../src/publicTrackPages.js';
 import { publicLegalRoute } from '../src/publicLegalLocales.js';
 import { publicSitePlugin } from './public-site.mjs';
 
-const marketingPaths = ['/', '/tracks/coding-interview', '/tracks/backend-system-design-interview', '/tracks/aws-solutions-architect-associate', '/tracks/claude-architecture-practice'];
+const marketingPaths = ['/', '/tracks/coding-interview', '/tracks/backend-system-design-interview', '/tracks/object-oriented-design-interview', '/tracks/frontend-system-design-interview', '/tracks/google-cloud-associate-cloud-engineer', '/tracks/aws-solutions-architect-associate', '/tracks/azure-az-104', '/tracks/azure-ai-fundamentals-ai-901', '/tracks/claude-architecture-practice'];
 const dist = resolve(process.env.PATTERNLY_WEB_TEST_OUT_DIR ?? 'dist');
 const locales = ['en', 'pl', 'de', 'fr', 'es', 'it', 'et'];
 const legalPaths = locales.flatMap((locale) => ['privacy', 'terms'].map((name) => `${locale === 'en' ? '' : `/${locale}`}/${name}`));
@@ -21,7 +22,7 @@ const fixture = createAppProducedPublicLegalTestArtifact();
 test('route projection excludes unavailable locales and never advertises UNAPPROVED drafts', () => {
   const pages = publicPages(fixture);
   assert.deepEqual(pages.filter((page) => page.indexable).map((page) => page.path), marketingPaths);
-  assert.equal(pages.length, 20);
+  assert.equal(pages.length, 25);
   for (const path of legalPaths) {
     assert.equal(publicLegalRoute(path, fixture)?.locale, path.split('/').length === 2 ? 'en' : path.split('/')[1]);
     const transformed = publicSitePlugin(fixture, true).transformIndexHtml('<html><head></head></html>', { filename: '/privacy.html' });
@@ -216,7 +217,18 @@ test('exact local test build: Opera crawl, no-JS content, persistent locale URLs
         assert.equal(await page.locator('html').getAttribute('lang'), locale);
       }
       if (path.startsWith('/tracks/')) {
-        assert.equal(await page.locator('.track-guide section').count(), 6);
+        const guide = publicTrackPages.find((entry) => entry.path === path);
+        const headings = await page.locator('.track-guide h2').allTextContents();
+        assert.deepEqual(headings, [...guide.sections.map((section) => section.heading), 'Sources and further study', 'Your next step']);
+        assert.ok(headings.includes('How to prepare'), path);
+        if (headings.includes('What the exam checks')) {
+          assert.ok(headings.includes('Quick tips for exam questions'), path);
+          assert.ok(await page.locator('.track-guide dl div').count() >= 4, path);
+          assert.match(await page.locator('main').textContent(), /not affiliated with or endorsed by.*no certification result is guaranteed/isu, path);
+        } else {
+          assert.ok(headings.includes('What the interview looks at') && headings.includes('During the interview'), path);
+          assert.match(await page.locator('main').textContent(), /No interview result is guaranteed/u, path);
+        }
         assert.ok(await page.locator('.track-guide').innerText().then((text) => text.split(/\s+/u).length > 350));
         assert.equal(await page.locator('input[type="radio"]').count(), 0, 'No additional question sample on guide pages');
         assert.ok(await page.locator('.track-guide ol li').count() >= 5);

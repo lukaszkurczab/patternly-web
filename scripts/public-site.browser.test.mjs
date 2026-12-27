@@ -51,8 +51,8 @@ test('public pages hydrate, remain readable without JS, and fit responsive width
         'Android is planned first; iOS will follow. Neither app is available to download yet.',
       ]);
       assert.equal(await page.locator('a[href*="apps.apple.com"], a[href*="play.google.com"]').count(), 0);
-      await page.locator('.app-previews').scrollIntoViewIfNeeded();
-      for (const previewImage of await page.locator('.app-previews img').all()) {
+      await page.locator('.method-phone').scrollIntoViewIfNeeded();
+      for (const previewImage of await page.locator('.method-phone img').all()) {
         await previewImage.scrollIntoViewIfNeeded();
         await previewImage.evaluate((element) => element.decode());
         assert.equal(await previewImage.evaluate((element) => element.naturalWidth), 1206);
@@ -114,10 +114,12 @@ test('public pages hydrate, remain readable without JS, and fit responsive width
     await staticPage.goto(base);
     assert.ok(await staticPage.locator('h1').isVisible());
     assert.ok(await staticPage.locator('#tracks h2').isVisible());
+    await staticPage.locator('#tracks summary').last().click();
+    assert.ok(await staticPage.locator('#tracks a[href="/tracks/claude-architecture-practice"]').isVisible(), 'Tracks open without JavaScript');
     await staticPage.locator('#help details').last().locator('summary').click();
-    assert.ok(await staticPage.getByRole('link', { name: 'Email the Patternly operator' }).isVisible());
-    assert.ok(await staticPage.locator('#app h2').isVisible());
-    assert.ok(await staticPage.locator('.app-previews img').count() > 0);
+    await staticPage.getByRole('link', { name: 'Email the Patternly operator' }).waitFor({ timeout: 2000 });
+    assert.ok(await staticPage.locator('#method h2').isVisible());
+    assert.ok(await staticPage.locator('.method-phone img').count() === 3);
     assert.equal(await staticPage.locator('#tracks .reveal').first().evaluate((element) => getComputedStyle(element).opacity), '1');
     assert.ok(await staticPage.locator('.no-script-nav a').first().isVisible());
     assert.equal(await staticPage.locator('#session input:enabled').count(), 0);
@@ -187,9 +189,11 @@ test('visible reveal content stays exposed to keyboard and accessibility before 
     await page.waitForFunction(() => document.querySelector('#session input')?.disabled === false);
 
     const reveal = page.locator('#tracks .track-atlas');
-    const accessibleHeading = reveal.getByRole('heading', { name: 'Coding Interview: DSA & Problem Solving' });
+    const accessibleHeading = reveal.getByRole('heading', { name: 'AWS Certified Solutions Architect - Associate' });
     const keyboardButton = page.locator('#tracks [data-track-id="aws-certified-solutions-architect-associate"] .track-demo-button');
+    await page.locator('#tracks [data-track-id="aws-certified-solutions-architect-associate"] summary').press('Enter');
     await keyboardButton.waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#tracks details[open]').count(), 1, 'Choosing a track closes the previous one');
     assert.equal(await keyboardButton.isDisabled(), false);
 
     const inspectReveal = () => reveal.evaluate((element) => ({
@@ -204,7 +208,7 @@ test('visible reveal content stays exposed to keyboard and accessibility before 
     const cdp = await context.newCDPSession(page);
     const headingIsInAxTree = async () => {
       const { nodes } = await cdp.send('Accessibility.getFullAXTree');
-      return nodes.some((node) => node.ignored === false && node.role?.value === 'heading' && node.name?.value === 'Coding Interview: DSA & Problem Solving');
+      return nodes.some((node) => node.ignored === false && node.role?.value === 'heading' && node.name?.value === 'AWS Certified Solutions Architect - Associate');
     };
     assert.equal(await headingIsInAxTree(), true, 'Browser AX tree exposes the visible heading before intersection');
 
@@ -228,6 +232,14 @@ test('visible reveal content stays exposed to keyboard and accessibility before 
     assert.equal(await focusByKeyboard(), true, 'Tab still reaches the demo button after intersection');
     await page.keyboard.press('Enter');
     assert.equal(await keyboardButton.getAttribute('aria-pressed'), 'true', 'keyboard activation remains available after intersection');
+    // Two rounds: a drawing that plays only the first time would pass a single one.
+    for (const round of [1, 2]) for (const trackId of await page.locator('#tracks [data-track-id]').evaluateAll((cards) => cards.map((card) => card.dataset.trackId).reverse())) {
+      const track = page.locator(`#tracks [data-track-id="${trackId}"]`);
+      await track.locator('summary').click();
+      await page.waitForFunction((id) => document.getAnimations().some((animation) => animation.playState === 'running' && animation.effect.target.closest(`[data-track-id="${id}"] .track-art`)), trackId, { timeout: 2000 }).catch(() => assert.fail(`${trackId} drawing must play in round ${round}`));
+      assert.equal(await track.locator('.track-topics li').count(), 4, `${trackId} lists as many topics as the others`);
+      assert.equal(await track.locator('.track-demo-button').isEnabled(), true);
+    }
     await cdp.detach();
     await context.close();
   } finally {
