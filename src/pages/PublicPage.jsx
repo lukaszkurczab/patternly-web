@@ -14,12 +14,12 @@ import { publicTrackPages } from "../publicTrackPages.js";
 const publicLegal = __PATTERNLY_PUBLIC_LEGAL__;
 
 const tracks = [
-  { id: "coding-interview-dsa-problem-solving", field: "interview", short: "Coding", name: "Coding Interview: DSA & Problem Solving", focus: "Find an approach to unfamiliar coding problems.", demoLabel: "Coding Interview", demoAction: "Try a coding question", demoNote: "This Coding Interview example uses one Free practice question. It does not save your progress or schedule reviews." },
+  { id: "coding-interview-dsa-problem-solving", field: "interview", short: "Coding", name: "Coding Interview: DSA & Problem Solving", focus: "Find an approach to unfamiliar coding problems.", demoLabel: "Coding Interview", demoSwitchLabel: "Coding", demoAction: "Try a coding question", demoNote: "This Coding Interview example uses one Free practice question. It does not save your progress or schedule reviews." },
   { id: "backend-system-design-interview", field: "interview", short: "Backend system design", name: "Backend System Design Interview", focus: "Design reliable systems and explain your choices." },
   { id: "object-oriented-design-interview", field: "interview", short: "Object-oriented design", name: "Object-Oriented Design Interview", focus: "Turn requirements into clear, flexible object designs." },
   { id: "frontend-system-design-interview", field: "interview", short: "Frontend system design", name: "Frontend System Design Interview", focus: "Plan interfaces that stay fast as they grow." },
   { id: "google-cloud-associate-cloud-engineer", short: "Google Cloud Engineer", field: "cloud", name: "Google Cloud Associate Cloud Engineer", focus: "Practice running and managing Google Cloud services.", legalNote: "Independent study content. Not affiliated with or endorsed by Google." },
-  { id: "aws-certified-solutions-architect-associate", short: "AWS Solutions Architect", field: "cloud", name: "AWS Certified Solutions Architect - Associate", focus: "Choose AWS services for real-world needs.", legalNote: "Independent study content. Not affiliated with or endorsed by Amazon Web Services.", demoLabel: "AWS certification", demoAction: "Try an AWS question", demoNote: "This AWS certification example uses one Free practice question. It does not save your progress or schedule reviews." },
+  { id: "aws-certified-solutions-architect-associate", short: "AWS Solutions Architect", field: "cloud", name: "AWS Certified Solutions Architect - Associate", focus: "Choose AWS services for real-world needs.", legalNote: "Independent study content. Not affiliated with or endorsed by Amazon Web Services.", demoLabel: "AWS certification", demoSwitchLabel: "Certification", demoAction: "Try an AWS question", demoNote: "This AWS certification example uses one Free practice question. It does not save your progress or schedule reviews." },
   { id: "microsoft-azure-administrator-associate-az-104", short: "Azure Administrator AZ-104", field: "cloud", name: "Microsoft Azure Administrator Associate AZ-104", focus: "Practice setting up and troubleshooting Azure.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
   { id: "microsoft-azure-ai-fundamentals-ai-901", short: "Azure AI Fundamentals AI-901", field: "ai", name: "Microsoft Azure AI Fundamentals AI-901", focus: "Learn AI concepts and when to use Azure AI services.", legalNote: "Independent study content. Not affiliated with or endorsed by Microsoft." },
   { id: "claude-certified-architect-professional-certification", short: "Claude Certified Architect", field: "ai", name: "Claude Certified Architect – Professional", focus: "Design and operate production Claude systems.", legalNote: "Independent study content. Not affiliated with or endorsed by Anthropic." },
@@ -106,7 +106,7 @@ function Hero({ selectedTrack, question, titleRef, onSelectTrack, ready }) {
         <Reveal className="hero-practice"><InteractiveQuestion key={`${selectedTrack.id}:${question.provenance.questionId}`} demo={question} progressNote={selectedTrack.demoNote} signal={light} titleRef={titleRef} trackLabel={selectedTrack.demoLabel} /></Reveal>
       </div>
       <div className="demo-switch" role="group" aria-label="Example question">
-        {demoTracks.map((track) => <button aria-pressed={track.id === selectedTrack.id} disabled={!ready} key={track.id} onClick={() => onSelectTrack(track.id)} type="button">{track.demoLabel}</button>)}
+        {demoTracks.map((track) => <button aria-pressed={track.id === selectedTrack.id} disabled={!ready} key={track.id} onClick={() => onSelectTrack(track.id)} type="button">{track.demoSwitchLabel}</button>)}
       </div>
     </section>
   );
@@ -162,7 +162,6 @@ function MethodSection() {
           </div>
         </div>
       </div></div>
-      <p className="app-preview-note">Actual screens from the iOS development version, using a fictional profile and demonstration practice history. Premium access is enabled locally; no purchase is shown.</p>
     </section>
   );
 }
@@ -282,13 +281,15 @@ function TracksSection({ selectedTrackId, onSelectTrack, ready }) {
 function HelpSection() {
   return (
     <section className="help-section" id="help" aria-labelledby="help-title"><div className="section-shell">
-      <h2 id="help-title">Questions about Patternly</h2>
+      <h2 id="help-title">FAQ</h2>
       <div className="help-questions">
-        <details><summary>Can I download the app?</summary><AppAvailability /></details>
-        <details><summary>What can I try here?</summary><p>Choose the Coding Interview or AWS example, answer one question and read its feedback and key idea. You can reset the example or switch tracks. This is a small sample, not a full course or an assessment of exam readiness.</p></details>
-        <details><summary>What is Free, and what requires Premium?</summary><p>In the current app, each track includes one complete Free topic, including Design Interview. Remaining topics, certification exam simulations and Coding and Design Interview simulations require Premium access.</p><p>Premium is intended to cover Premium content across tracks through one subscription. Purchases are not available yet. The website demo is free and does not sell subscriptions.</p></details>
-        <details><summary>Do I need an account?</summary><p>No account is needed for this demo. In the app, you can begin Free learning as a guest. Premium purchases require an account when they become available.</p></details>
-        <details><summary>Who is responsible, and how can I report a problem?</summary><p>Patternly is operated by {publicLegal.publicProfile.operator.legalName.en}. Its learning material is independent of certification providers. It does not guarantee exam results or replace official exam guidance.</p><p>For a question or content issue, include the track and question title, and describe what seems wrong. Do not send passwords or recovery codes.</p><p><a href={`mailto:${encodeURIComponent(publicLegal.publicProfile.operator.email.en)}`}>Email the Patternly operator</a> · <a href={publicLegal.publicLinks.supportUrl}>Support information</a></p></details>
+        <details><summary>When can I download the app?</summary><AppAvailability /></details>
+        <details><summary>What is free, and what needs Premium?</summary><p>The first topic of every track is free and complete. The other topics, exam simulations and interview simulations need Premium.</p><p>Premium will be one subscription for all tracks. You cannot buy it yet.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. You can start the free topics as a guest. You will need an account to buy Premium or to sync your progress between devices.</p></details>
+        <details><summary>Can I practice offline?</summary><p>Yes. Free topics come with the app, and your progress is saved on your device. You need a connection to sign in, sync or check your Premium access.</p></details>
+        <details><summary>Which languages does it support?</summary><p>Questions and explanations are in English. The app menus are also available in Polish, German, French, Spanish, Italian and Estonian.</p></details>
+        <details><summary>Is this official exam material?</summary><p>No. Patternly is independent of the certification providers. Use it alongside the official exam guide. It cannot guarantee that you will pass an exam or an interview.</p></details>
+        <details><summary>How do I report a mistake or get help?</summary><p>Email us the track and the question title, and tell us what seems wrong. Never send passwords or recovery codes.</p><p>Patternly is operated by {publicLegal.publicProfile.operator.legalName.en}.</p><p><a href={`mailto:${encodeURIComponent(publicLegal.publicProfile.operator.email.en)}`}>Email the Patternly operator</a> · <a href={publicLegal.publicLinks.supportUrl}>Support information</a></p></details>
       </div>
     </div></section>
   );
