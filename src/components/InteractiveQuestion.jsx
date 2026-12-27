@@ -1,3 +1,4 @@
+import { countDemoAnswer } from "../webAnalytics.js";
 import { AppAvailability } from "./AppAvailability";
 import { useClientReady } from "../hooks/useClientReady";
 import { useEffect, useState } from "react";
@@ -61,7 +62,7 @@ export function InteractiveQuestion({ demo, trackLabel, progressNote, signal, ti
       <div className="practice-actions">
         <button className="button button-primary" disabled={!ready || (!submitted && selected === null)} type="button" onClick={() => {
           if (submitted) reset();
-          else { setSubmitted(true); setDetailsOpen(false); }
+          else { setSubmitted(true); setDetailsOpen(false); countDemoAnswer(); }
         }}>
           {submitted ? "Try again" : "Check answer"}
         </button>

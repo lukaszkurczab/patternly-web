@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { analyticsOrigin, countPageView, visitChannel } from "../src/webAnalytics.js";
+import { analyticsOrigin, countDemoAnswer, countPageView, visitChannel } from "../src/webAnalytics.js";
 
 const own = "https://patternly.it";
 const on = { VITE_PUBLIC_WEB_ANALYTICS: "true", VITE_PUBLIC_API_ORIGIN: "https://api.patternly.test" };
@@ -41,4 +41,9 @@ test("only the page path and the category are sent", (t) => {
   assert.deepEqual(JSON.parse(calls[0][1].body), { page: "/privacy", channel: "Referral" });
   assert.equal(calls[0][1].credentials, "omit");
   assert.equal(calls[0][1].referrerPolicy, "no-referrer");
+  countDemoAnswer(on);
+  countDemoAnswer(on);
+  assert.equal(calls.length, 2, "a second try on the same page is not counted again");
+  assert.equal(calls[1][0], "https://api.patternly.test/v1/web/analytics/demo-answers");
+  assert.deepEqual(JSON.parse(calls[1][1].body), {});
 });
